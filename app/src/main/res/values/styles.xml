@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Titulo: Bold, 24sp -->
+    <style name="TextStyle.Titulo">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:textColor">#0d0d0d</item>
+    </style>
+
+    <!-- Subtitulo: Bold, 18sp -->
+    <style name="TextStyle.Subtitulo">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:textColor">#0d0d0d</item>
+    </style>
+
+    <!-- Descripcion: 14sp -->
+    <style name="TextStyle.Descripcion">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:textColor">#0d0d0d</item>
+    </style>
+
+    <!-- Detalle: 11sp -->
+    <style name="TextStyle.Detalle">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:textColor">#0d0d0d</item>
+    </style>
+
+    <!-- Card de Receta: borde 1dp, radio 10dp, color #141414 -->
+    <style name="RecetaCard">
+        <item name="android:background">@drawable/bg_receta_card</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+</resources>
