@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">recetario</string>
+
+    <string-array name="categorias_recetas">
+        <item>Salado</item>
+        <item>Dulce</item>
+        <item>Cocktail</item>
+    </string-array>
 </resources>
