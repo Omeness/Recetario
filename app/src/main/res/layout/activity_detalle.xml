@@ -1,10 +1,252 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".detalle">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_horizontal"
+        android:padding="24dp"
+        style="@style/RecetaCard">
+
+        <ImageView
+            android:id="@+id/imgCaratula"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_weight="1"
+            android:src="@drawable/cake64"
+            android:contentDescription="Caratula"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center_vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/txtNombreReceta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profiteroles"
+                style="@style/TextStyle.Titulo"/>
+
+            <TextView
+                android:id="@+id/txtNivelReceta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Intermedio"
+                style="@style/TextStyle.Subtitulo"/>
+
+        </LinearLayout>
+    </LinearLayout>
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+<!--            TITULO TABLA-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Ingredientes"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Peso"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="%"
+                    style="@style/TextStyle.Subtitulo"/>
+
+            </TableRow>
+
+<!--            INGREDIENTES-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard">
+
+                <TextView
+                    android:id="@+id/txtNombreIngrediente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Harina"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:id="@+id/txtPesoIngrediente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="80 gr"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:id="@+id/txtPorcentajeIngrediente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="100%"
+                    style="@style/TextStyle.Subtitulo"/>
+            </TableRow>
+
+<!--            INGREDIENTES EJEMPLO-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Mantequilla"
+                style="@style/TextStyle.Subtitulo"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="60 gr"
+                style="@style/TextStyle.Subtitulo"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="75%"
+                style="@style/TextStyle.Subtitulo"/>
+            </TableRow>
+
+<!--            INGREDIENTES EJEMPLO-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Agua"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="70 gr"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="87.5%"
+                    style="@style/TextStyle.Subtitulo"/>
+            </TableRow>
+
+<!--            INGREDIENTES EJEMPLO-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Leche"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="70 gr"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="87.5%"
+                    style="@style/TextStyle.Subtitulo"/>
+            </TableRow>
+
+<!--            INGREDIENTES EJEMPLO-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Azucar"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="10 gr"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="12.5%"
+                    style="@style/TextStyle.Subtitulo"/>
+            </TableRow>
+        </TableLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="20dp"
+            android:layout_marginHorizontal="40dp"
+            android:orientation="vertical">
+
+            <Switch
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:paddingBottom="16dp"
+                android:checked="true"
+                style="@style/TextStyle.Descripcion"
+                android:text="Favorita"/>
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Eliminar de la coleccion"
+                style="@style/BotonSecundario"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

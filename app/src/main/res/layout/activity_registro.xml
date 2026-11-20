@@ -1,10 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".registro">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:id="@+id/txtTituloRegistro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Crear Cuenta"
+            style="@style/TextStyle.Titulo" />
+
+        <TextView
+            android:id="@+id/txtSubTituloRegistro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"
+            android:text="Guarda tus recetas favoritas"
+            style="@style/TextStyle.Subtitulo" />
+
+        <EditText
+            android:id="@+id/edtNombreRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Nombre"
+            android:inputType="textPersonName"
+            style="@style/TextStyle.Descripcion"
+            />
+
+        <EditText
+            android:id="@+id/edtCorreoRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Correo"
+            android:inputType="textEmailAddress"
+            style="@style/TextStyle.Descripcion"/>
+
+        <EditText
+            android:id="@+id/edtContrasenaRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            style="@style/TextStyle.Descripcion"/>
+
+        <EditText
+            android:id="@+id/edtRepeatContrasenaRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Repetir Contraseña"
+            android:inputType="textPassword"
+            style="@style/TextStyle.Descripcion"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="¿Cual es tu nivel de conocimientos?"
+            style="@style/TextStyle.Subtitulo"/>
+
+        <RadioGroup
+            android:id="@+id/rgNivelConocimiento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+
+            <RadioButton
+                android:id="@+id/rbPrincipiante"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                android:text="Principiante"
+                style="@style/TextStyle.Descripcion"/>
+
+            <RadioButton
+                android:id="@+id/rbIntermedio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                android:text="Intermedio"
+                style="@style/TextStyle.Descripcion"/>
+
+
+            <RadioButton
+                android:id="@+id/rbAvanzado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                android:text="Avanzado"
+                style="@style/TextStyle.Descripcion"/>
+
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/chkTerminosRegistro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Acepto los términos y condiciones"
+            style="@style/TextStyle.Detalle"/>
+
+        <Button
+            android:id="@+id/btnCrearCuentaRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Crear Cuenta"
+            style="@style/BotonPrincipal"/>
+
+        <TextView
+            android:id="@+id/txtVolverRegistro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="¿Ya tienes cuenta? Ingresa"
+            style="@style/TextStyle.Descripcion"/>
+
+    </LinearLayout>
+
+</ScrollView>

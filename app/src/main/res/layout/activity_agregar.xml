@@ -94,7 +94,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="top|start"
-                    android:hint="Descripcion breve de la preparacion..."
+                    android:hint="Agrega una breve descripcion..."
                     android:inputType="textMultiLine"
                     android:lines="3"
                     android:minLines="3"
@@ -172,7 +172,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Ingresa el ingrediente y su cantidad:"
+                    android:text="Ingresa el ingrediente, gramaje y porcentaje panadero"
                     style="@style/TextStyle.Detalle" />
 
                 <!-- Fila de ingreso para agregar de a uno -->
@@ -187,7 +187,7 @@
                         android:id="@+id/edtIngrediente"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="2"
+                        android:layout_weight="3"
                         android:hint="Ej. Harina"
                         android:inputType="textCapSentences"
                         style="@style/TextStyle.Descripcion" />
@@ -198,14 +198,24 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="8dp"
-                        android:hint="Ej. 250g"
+                        android:hint="250g"
+                        android:inputType="text"
+                        style="@style/TextStyle.Descripcion" />
+
+                    <EditText
+                        android:id="@+id/edtPorcentaje"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:hint="100%"
                         android:inputType="text"
                         style="@style/TextStyle.Descripcion" />
 
                     <ImageButton
                         android:id="@+id/btnAgregarIngrediente"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:layout_marginStart="8dp"
                         android:src="@drawable/add32"
                         android:background="@android:color/transparent"
