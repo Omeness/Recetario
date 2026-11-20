@@ -20,7 +20,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Recetas"
+            android:text="@string/titulo_recetas"
             style="@style/TextStyle.Titulo"/>
 
         <ImageButton
@@ -29,7 +29,7 @@
             android:layout_height="48dp"
             android:src="@drawable/add32"
             android:background="@android:color/transparent"
-            android:contentDescription="Agregar nueva receta"/>
+            android:contentDescription="@string/desc_agregar_nueva_receta"/>
 
         <ImageButton
             android:id="@+id/btnEliminar"
@@ -37,7 +37,7 @@
             android:layout_height="48dp"
             android:src="@drawable/wrong32"
             android:background="@android:color/transparent"
-            android:contentDescription="Agregar a favorito"/>
+            android:contentDescription="@string/desc_eliminar_favorito"/>
 
     </LinearLayout>
 
@@ -65,7 +65,7 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:src="@drawable/cake64"
-                android:contentDescription="Caratula"/>
+                android:contentDescription="@string/desc_caratula"/>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -77,13 +77,13 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Profiteroles"
+                    android:text="@string/receta_1_titulo"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Dulce - Intermedio"
+                    android:text="@string/receta_1_subtitulo"
                     style="@style/TextStyle.Descripcion"/>
 
             </LinearLayout>
@@ -95,7 +95,7 @@
                 android:layout_height="48dp"
                 android:src="@drawable/bookmark32"
                 android:background="@android:color/transparent"
-                android:contentDescription="Agregar a favorito"/>
+                android:contentDescription="@string/desc_agregar_favorito"/>
         </LinearLayout>
         <!-- Receta 2    -->
         <LinearLayout
@@ -110,7 +110,7 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:src="@drawable/pizza64"
-                android:contentDescription="Caratula"/>
+                android:contentDescription="@string/desc_caratula"/>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -122,25 +122,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pizza"
+                    android:text="@string/receta_2_titulo"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Salado - Principiante"
+                    android:text="@string/receta_2_subtitulo"
                     style="@style/TextStyle.Descripcion"/>
 
             </LinearLayout>
 
             <!-- Boton de favorito-->
             <ImageButton
-                android:id="@+id/btnFavorito"
+                android:id="@+id/btnFavorito2"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@drawable/bookmark32"
                 android:background="@android:color/transparent"
-                android:contentDescription="Agregar a favorito"/>
+                android:contentDescription="@string/desc_agregar_favorito"/>
         </LinearLayout>
         <!-- Receta 3    -->
         <LinearLayout
@@ -155,7 +155,7 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:src="@drawable/cocktail64"
-                android:contentDescription="Caratula"/>
+                android:contentDescription="@string/desc_caratula"/>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -167,25 +167,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Espresso Martini"
+                    android:text="@string/receta_3_titulo"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cocktail - Intermedio"
+                    android:text="@string/receta_3_subtitulo"
                     style="@style/TextStyle.Descripcion"/>
 
             </LinearLayout>
 
             <!-- Boton de favorito-->
             <ImageButton
-                android:id="@+id/btnFavorito"
+                android:id="@+id/btnFavorito3"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@drawable/bookmark32"
                 android:background="@android:color/transparent"
-                android:contentDescription="Agregar a favorito"/>
+                android:contentDescription="@string/desc_agregar_favorito"/>
         </LinearLayout>
 
 

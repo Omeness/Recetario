@@ -1,10 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".IA">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/txtTituloIA"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/titulo_chef_virtual"
+            style="@style/TextStyle.Titulo"/>
+
+        <ImageButton
+            android:id="@+id/btnVolver"
+            android:layout_height="48dp"
+            android:layout_width="48dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/wrong32"
+            android:contentDescription="@string/desc_volver_lista"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:text="@string/lbl_que_quieres_cocinar"
+            style="@style/TextStyle.Subtitulo"/>
+
+        <EditText
+            android:id="@+id/edtRespuesta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/hint_pregunta_ia"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:gravity="top|start"
+            style="@style/TextStyle.Descripcion"/>
+
+        <Button
+            android:id="@+id/btnGenerar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/btn_generar_receta"
+            style="@style/BotonPrincipal"/>
+
+        <TextView
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_marginTop="24dp"
+            android:text="@string/lbl_aqui_tienes_receta"
+            style="@style/TextStyle.Subtitulo"/>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp"
+            android:padding="16dp"
+            style="@style/RecetaCard">
+
+            <TextView
+                android:id="@+id/txtRespuesta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ejemplo_respuesta_ia"
+                style="@style/TextStyle.Descripcion"/>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</LinearLayout>

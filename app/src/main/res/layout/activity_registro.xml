@@ -17,7 +17,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Crear Cuenta"
+            android:text="@string/titulo_crear_cuenta"
             style="@style/TextStyle.Titulo" />
 
         <TextView
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="8dp"
-            android:text="Guarda tus recetas favoritas"
+            android:text="@string/subtitulo_registro"
             style="@style/TextStyle.Subtitulo" />
 
         <EditText
@@ -34,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Nombre"
+            android:hint="@string/hint_nombre"
             android:inputType="textPersonName"
             style="@style/TextStyle.Descripcion"
             />
@@ -44,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Correo"
+            android:hint="@string/hint_correo"
             android:inputType="textEmailAddress"
             style="@style/TextStyle.Descripcion"/>
 
@@ -53,7 +53,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Contraseña"
+            android:hint="@string/hint_contrasena"
             android:inputType="textPassword"
             style="@style/TextStyle.Descripcion"/>
 
@@ -62,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Repetir Contraseña"
+            android:hint="@string/hint_repetir_contrasena"
             android:inputType="textPassword"
             style="@style/TextStyle.Descripcion"/>
 
@@ -70,7 +70,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="¿Cual es tu nivel de conocimientos?"
+            android:text="@string/lbl_nivel_conocimientos"
             style="@style/TextStyle.Subtitulo"/>
 
         <RadioGroup
@@ -85,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="false"
-                android:text="Principiante"
+                android:text="@string/dificultad_principiante"
                 style="@style/TextStyle.Descripcion"/>
 
             <RadioButton
@@ -93,7 +93,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="false"
-                android:text="Intermedio"
+                android:text="@string/dificultad_intermedio"
                 style="@style/TextStyle.Descripcion"/>
 
 
@@ -102,7 +102,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="false"
-                android:text="Avanzado"
+                android:text="@string/dificultad_avanzado"
                 style="@style/TextStyle.Descripcion"/>
 
         </RadioGroup>
@@ -112,7 +112,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Acepto los términos y condiciones"
+            android:text="@string/chk_terminos"
             style="@style/TextStyle.Detalle"/>
 
         <Button
@@ -120,7 +120,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Crear Cuenta"
+            android:text="@string/btn_crear_cuenta"
             style="@style/BotonPrincipal"/>
 
         <TextView
@@ -129,7 +129,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
-            android:text="¿Ya tienes cuenta? Ingresa"
+            android:text="@string/txt_ya_tienes_cuenta"
             style="@style/TextStyle.Descripcion"/>
 
     </LinearLayout>

@@ -26,7 +26,7 @@
             android:layout_height="200dp"
             android:layout_weight="1"
             android:src="@drawable/cake64"
-            android:contentDescription="Caratula"/>
+            android:contentDescription="@string/desc_caratula"/>
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -39,14 +39,14 @@
                 android:id="@+id/txtNombreReceta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Profiteroles"
+                android:text="@string/receta_1_titulo"
                 style="@style/TextStyle.Titulo"/>
 
             <TextView
                 android:id="@+id/txtNivelReceta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Intermedio"
+                android:text="@string/dificultad_intermedio"
                 style="@style/TextStyle.Subtitulo"/>
 
         </LinearLayout>
@@ -66,21 +66,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Ingredientes"
+                    android:text="@string/lbl_ingredientes"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Peso"
+                    android:text="@string/lbl_peso"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="%"
+                    android:text="@string/lbl_porcentaje"
                     style="@style/TextStyle.Subtitulo"/>
 
             </TableRow>
@@ -95,7 +95,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Harina"
+                    android:text="@string/ingrediente_harina"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
@@ -103,7 +103,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="80 gr"
+                    android:text="@string/peso_80_gr"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
@@ -111,7 +111,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="100%"
+                    android:text="@string/porcentaje_100"
                     style="@style/TextStyle.Subtitulo"/>
             </TableRow>
 
@@ -124,21 +124,21 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Mantequilla"
+                android:text="@string/ingrediente_mantequilla"
                 style="@style/TextStyle.Subtitulo"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="60 gr"
+                android:text="@string/peso_60_gr"
                 style="@style/TextStyle.Subtitulo"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="75%"
+                android:text="@string/porcentaje_75"
                 style="@style/TextStyle.Subtitulo"/>
             </TableRow>
 
@@ -151,48 +151,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Agua"
+                    android:text="@string/ingrediente_agua"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="70 gr"
+                    android:text="@string/peso_70_gr"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="87.5%"
-                    style="@style/TextStyle.Subtitulo"/>
-            </TableRow>
-
-<!--            INGREDIENTES EJEMPLO-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Leche"
-                    style="@style/TextStyle.Subtitulo"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="70 gr"
-                    style="@style/TextStyle.Subtitulo"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="87.5%"
+                    android:text="@string/porcentaje_87_5"
                     style="@style/TextStyle.Subtitulo"/>
             </TableRow>
 
@@ -205,21 +178,48 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Azucar"
+                    android:text="@string/ingrediente_leche"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="10 gr"
+                    android:text="@string/peso_70_gr"
                     style="@style/TextStyle.Subtitulo"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="12.5%"
+                    android:text="@string/porcentaje_87_5"
+                    style="@style/TextStyle.Subtitulo"/>
+            </TableRow>
+
+<!--            INGREDIENTES EJEMPLO-->
+            <TableRow
+                android:padding="16dp"
+                style="@style/RecetaCard">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ingrediente_azucar"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/peso_10_gr"
+                    style="@style/TextStyle.Subtitulo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/porcentaje_12_5"
                     style="@style/TextStyle.Subtitulo"/>
             </TableRow>
         </TableLayout>
@@ -238,12 +238,12 @@
                 android:paddingBottom="16dp"
                 android:checked="true"
                 style="@style/TextStyle.Descripcion"
-                android:text="Favorita"/>
+                android:text="@string/lbl_favorita"/>
             <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Eliminar de la coleccion"
+                android:text="@string/btn_eliminar_coleccion"
                 style="@style/BotonSecundario"/>
 
         </LinearLayout>

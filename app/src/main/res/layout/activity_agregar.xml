@@ -19,7 +19,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Nueva Receta"
+            android:text="@string/titulo_nueva_receta"
             style="@style/TextStyle.Titulo" />
 
         <ImageButton
@@ -28,7 +28,7 @@
             android:layout_height="48dp"
             android:src="@drawable/wrong32"
             android:background="@android:color/transparent"
-            android:contentDescription="Cerrar" />
+            android:contentDescription="@string/desc_cerrar" />
 
     </LinearLayout>
 
@@ -55,7 +55,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nombre"
+                    android:text="@string/lbl_nombre"
                     style="@style/TextStyle.Subtitulo" />
 
                 <EditText
@@ -63,7 +63,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:hint="Ej. Pizza Margarita"
+                    android:hint="@string/hint_nombre_receta"
                     android:inputType="textCapSentences"
                     style="@style/TextStyle.Descripcion" />
 
@@ -71,7 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Categoría"
+                    android:text="@string/lbl_categoria"
                     style="@style/TextStyle.Subtitulo" />
 
                 <Spinner
@@ -85,7 +85,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Descripción"
+                    android:text="@string/lbl_descripcion"
                     style="@style/TextStyle.Subtitulo" />
 
                 <EditText
@@ -94,7 +94,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="top|start"
-                    android:hint="Agrega una breve descripcion..."
+                    android:hint="@string/hint_descripcion_receta"
                     android:inputType="textMultiLine"
                     android:lines="3"
                     android:minLines="3"
@@ -114,7 +114,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Dificultad"
+                    android:text="@string/lbl_dificultad"
                     style="@style/TextStyle.Subtitulo" />
 
                 <RadioGroup
@@ -130,7 +130,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:checked="true"
-                        android:text="Principiante"
+                        android:text="@string/dificultad_principiante"
                         style="@style/TextStyle.Detalle" />
 
                     <RadioButton
@@ -138,7 +138,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Intermedio"
+                        android:text="@string/dificultad_intermedio"
                         style="@style/TextStyle.Detalle" />
 
                     <RadioButton
@@ -146,7 +146,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Avanzado"
+                        android:text="@string/dificultad_avanzado"
                         style="@style/TextStyle.Detalle" />
 
                 </RadioGroup>
@@ -165,14 +165,14 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ingredientes"
+                    android:text="@string/lbl_ingredientes"
                     style="@style/TextStyle.Subtitulo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Ingresa el ingrediente, gramaje y porcentaje panadero"
+                    android:text="@string/lbl_instruccion_ingredientes"
                     style="@style/TextStyle.Detalle" />
 
                 <!-- Fila de ingreso para agregar de a uno -->
@@ -188,7 +188,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
-                        android:hint="Ej. Harina"
+                        android:hint="@string/hint_ingrediente"
                         android:inputType="textCapSentences"
                         style="@style/TextStyle.Descripcion" />
 
@@ -198,7 +198,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="8dp"
-                        android:hint="250g"
+                        android:hint="@string/hint_gramaje"
                         android:inputType="text"
                         style="@style/TextStyle.Descripcion" />
 
@@ -208,7 +208,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="8dp"
-                        android:hint="100%"
+                        android:hint="@string/hint_porcentaje"
                         android:inputType="text"
                         style="@style/TextStyle.Descripcion" />
 
@@ -219,7 +219,7 @@
                         android:layout_marginStart="8dp"
                         android:src="@drawable/add32"
                         android:background="@android:color/transparent"
-                        android:contentDescription="Agregar ingrediente" />
+                        android:contentDescription="@string/desc_agregar_ingrediente" />
 
                 </LinearLayout>
 
@@ -248,7 +248,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
-                    android:text="Cancelar"
+                    android:text="@string/btn_cancelar"
                     style="@style/BotonSecundario" />
 
                 <Button
@@ -257,7 +257,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    android:text="Agregar Receta"
+                    android:text="@string/btn_agregar_receta"
                     style="@style/BotonPrincipal" />
 
             </LinearLayout>
