@@ -7,4 +7,9 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Vintage Checkout Card -->
+    <color name="paper_light">#FAF9F7</color>
+    <color name="ink_dark">#0A0907</color>
+    <color name="ink_hint">#800A0907</color>
 </resources>

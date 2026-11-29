@@ -4,248 +4,347 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="@color/paper_light"
+    android:fillViewport="true"
     tools:context=".detalle">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_horizontal"
-        android:padding="24dp"
-        style="@style/RecetaCard">
-
-        <ImageView
-            android:id="@+id/imgCaratula"
-            android:layout_width="200dp"
-            android:layout_height="200dp"
-            android:layout_weight="1"
-            android:src="@drawable/cake64"
-            android:contentDescription="@string/desc_caratula"/>
-
+        <!-- Ficha de Encabezado de Receta -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_gravity="center_vertical"
-            android:padding="24dp">
-
-            <TextView
-                android:id="@+id/txtNombreReceta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/receta_1_titulo"
-                style="@style/TextStyle.Titulo"/>
-
-            <TextView
-                android:id="@+id/txtNivelReceta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dificultad_intermedio"
-                style="@style/TextStyle.Subtitulo"/>
-
-        </LinearLayout>
-    </LinearLayout>
-
-        <TableLayout
+            style="@style/CardGrid"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-<!--            TITULO TABLA-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard"
-                >
+            <TextView
+                style="@style/BarraInvertida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ficha_detalle_barra" />
 
-                <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/lbl_ingredientes"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                    <ImageView
+                        android:id="@+id/imgCaratula"
+                        android:layout_width="112dp"
+                        android:layout_height="112dp"
+                        android:contentDescription="@string/desc_caratula"
+                        android:src="@drawable/cake64" />
+                </FrameLayout>
+
+                <View style="@style/LineaVertical" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/lbl_peso"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            style="@style/TextStyle.Etiqueta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lbl_especimen" />
+
+                        <TextView
+                            android:id="@+id/txtNombreReceta"
+                            style="@style/TextStyle.Titulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/receta_1_titulo" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaHorizontal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            style="@style/TextStyle.Etiqueta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lbl_nivel" />
+
+                        <TextView
+                            android:id="@+id/txtNivelReceta"
+                            style="@style/TextStyle.Subtitulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/dificultad_intermedio" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Tabla de Ingredientes estilo Checkout Card -->
+        <TableLayout
+            style="@style/CardGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <!-- Título Tabla -->
+            <TableRow>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="12dp"
+                    android:text="@string/lbl_ingredientes" />
+
+                <View style="@style/LineaVertical" />
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/lbl_porcentaje"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/lbl_peso" />
 
+                <View style="@style/LineaVertical" />
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="12dp"
+                    android:text="@string/lbl_porcentaje" />
             </TableRow>
 
-<!--            INGREDIENTES-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard">
+            <View style="@style/LineaHorizontal" />
+
+            <!-- Ingrediente 1 -->
+            <TableRow>
 
                 <TextView
                     android:id="@+id/txtNombreIngrediente"
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/ingrediente_harina"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:layout_weight="2"
+                    android:padding="12dp"
+                    android:text="@string/ingrediente_harina" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
                     android:id="@+id/txtPesoIngrediente"
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/peso_80_gr"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/peso_80_gr" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
                     android:id="@+id/txtPorcentajeIngrediente"
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/porcentaje_100"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/porcentaje_100" />
             </TableRow>
 
-<!--            INGREDIENTES EJEMPLO-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard">
+            <View style="@style/LineaHorizontal" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/ingrediente_mantequilla"
-                style="@style/TextStyle.Subtitulo"/>
+            <!-- Ingrediente 2 -->
+            <TableRow>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/peso_60_gr"
-                style="@style/TextStyle.Subtitulo"/>
+                <TextView
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="12dp"
+                    android:text="@string/ingrediente_mantequilla" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/porcentaje_75"
-                style="@style/TextStyle.Subtitulo"/>
+                <View style="@style/LineaVertical" />
+
+                <TextView
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="12dp"
+                    android:text="@string/peso_60_gr" />
+
+                <View style="@style/LineaVertical" />
+
+                <TextView
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="12dp"
+                    android:text="@string/porcentaje_75" />
             </TableRow>
 
-<!--            INGREDIENTES EJEMPLO-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard">
+            <View style="@style/LineaHorizontal" />
+
+            <!-- Ingrediente 3 -->
+            <TableRow>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/ingrediente_agua"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:layout_weight="2"
+                    android:padding="12dp"
+                    android:text="@string/ingrediente_agua" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/peso_70_gr"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/peso_70_gr" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/porcentaje_87_5"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/porcentaje_87_5" />
             </TableRow>
 
-<!--            INGREDIENTES EJEMPLO-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard">
+            <View style="@style/LineaHorizontal" />
+
+            <!-- Ingrediente 4 -->
+            <TableRow>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/ingrediente_leche"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:layout_weight="2"
+                    android:padding="12dp"
+                    android:text="@string/ingrediente_leche" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/peso_70_gr"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/peso_70_gr" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/porcentaje_87_5"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/porcentaje_87_5" />
             </TableRow>
 
-<!--            INGREDIENTES EJEMPLO-->
-            <TableRow
-                android:padding="16dp"
-                style="@style/RecetaCard">
+            <View style="@style/LineaHorizontal" />
+
+            <!-- Ingrediente 5 -->
+            <TableRow>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/ingrediente_azucar"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:layout_weight="2"
+                    android:padding="12dp"
+                    android:text="@string/ingrediente_azucar" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/peso_10_gr"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/peso_10_gr" />
+
+                <View style="@style/LineaVertical" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/TextStyle.Descripcion"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/porcentaje_12_5"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:padding="12dp"
+                    android:text="@string/porcentaje_12_5" />
             </TableRow>
         </TableLayout>
 
+        <!-- Ficha de Estado y Acciones -->
         <LinearLayout
+            style="@style/CardGrid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:layout_marginHorizontal="40dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
             android:orientation="vertical">
 
             <Switch
+                style="@style/TextStyle.Detalle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:paddingBottom="16dp"
                 android:checked="true"
-                style="@style/TextStyle.Descripcion"
-                android:text="@string/lbl_favorita"/>
-            <Button
+                android:padding="12dp"
+                android:text="@string/lbl_favorita"
+                android:thumbTint="@color/ink_dark" />
+
+            <View style="@style/LineaHorizontal" />
+
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/btn_eliminar_coleccion"
-                style="@style/BotonSecundario"/>
+                android:padding="12dp">
 
+                <Button
+                    style="@style/BotonSecundario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_eliminar_coleccion" />
+            </FrameLayout>
         </LinearLayout>
 
     </LinearLayout>

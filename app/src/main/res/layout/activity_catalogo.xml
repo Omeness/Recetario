@@ -3,195 +3,389 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/paper_light"
+    android:orientation="vertical"
+    android:padding="16dp"
     tools:context=".catalogo">
 
-<!-- Titulo "Recetas" y botones -->
+    <!-- Ficha de Encabezado del Índice -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/titulo_recetas"
-            style="@style/TextStyle.Titulo"/>
-
-        <ImageButton
-            android:id="@+id/btnNuevaReceta"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/add32"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/desc_agregar_nueva_receta"/>
-
-        <ImageButton
-            android:id="@+id/btnEliminar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/wrong32"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/desc_eliminar_favorito"/>
-
-    </LinearLayout>
-
-<!-- Lista de recetas -->
-<ScrollView
-    android:layout_width="match_parent"
-    android:layout_height="0dp"
-    android:layout_weight="1">
-
-    <LinearLayout
+        style="@style/CardGrid"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Receta 1    -->
+        <TextView
+            style="@style/BarraInvertida"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ficha_catalogo_barra" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="10dp"
-            style="@style/RecetaCard">
-
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:src="@drawable/cake64"
-                android:contentDescription="@string/desc_caratula"/>
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:padding="12dp">
 
                 <TextView
+                    style="@style/TextStyle.Etiqueta"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/receta_1_titulo"
-                    style="@style/TextStyle.Subtitulo"/>
+                    android:text="@string/ficha_login_archivo" />
 
                 <TextView
+                    style="@style/TextStyle.Titulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/receta_1_subtitulo"
-                    style="@style/TextStyle.Descripcion"/>
-
+                    android:text="@string/titulo_recetas" />
             </LinearLayout>
 
-            <!-- Boton de favorito-->
+            <View style="@style/LineaVertical" />
+
             <ImageButton
-                android:id="@+id/btnFavorito"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/bookmark32"
+                android:id="@+id/btnNuevaReceta"
+                android:layout_width="52dp"
+                android:layout_height="match_parent"
                 android:background="@android:color/transparent"
-                android:contentDescription="@string/desc_agregar_favorito"/>
-        </LinearLayout>
-        <!-- Receta 2    -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="10dp"
-            style="@style/RecetaCard">
+                android:contentDescription="@string/desc_agregar_nueva_receta"
+                android:src="@drawable/add32"
+                app:tint="@color/ink_dark" />
 
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:src="@drawable/pizza64"
-                android:contentDescription="@string/desc_caratula"/>
+            <View style="@style/LineaVertical" />
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/receta_2_titulo"
-                    style="@style/TextStyle.Subtitulo"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/receta_2_subtitulo"
-                    style="@style/TextStyle.Descripcion"/>
-
-            </LinearLayout>
-
-            <!-- Boton de favorito-->
             <ImageButton
-                android:id="@+id/btnFavorito2"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/bookmark32"
+                android:id="@+id/btnEliminar"
+                android:layout_width="52dp"
+                android:layout_height="match_parent"
                 android:background="@android:color/transparent"
-                android:contentDescription="@string/desc_agregar_favorito"/>
+                android:contentDescription="@string/desc_eliminar_favorito"
+                android:src="@drawable/wrong32"
+                app:tint="@color/ink_dark" />
         </LinearLayout>
-        <!-- Receta 3    -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="10dp"
-            style="@style/RecetaCard">
-
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:src="@drawable/cocktail64"
-                android:contentDescription="@string/desc_caratula"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/receta_3_titulo"
-                    style="@style/TextStyle.Subtitulo"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/receta_3_subtitulo"
-                    style="@style/TextStyle.Descripcion"/>
-
-            </LinearLayout>
-
-            <!-- Boton de favorito-->
-            <ImageButton
-                android:id="@+id/btnFavorito3"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/bookmark32"
-                android:background="@android:color/transparent"
-                android:contentDescription="@string/desc_agregar_favorito"/>
-        </LinearLayout>
-
-
-
-
     </LinearLayout>
-</ScrollView>
+
+    <!-- Cabecera de columnas tipo tabla de biblioteca -->
+    <LinearLayout
+        style="@style/CardGrid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="76dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingVertical="8dp"
+            android:text="@string/col_numero" />
+
+        <View style="@style/LineaVertical" />
+
+        <TextView
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/col_receta_clasificacion" />
+
+        <View style="@style/LineaVertical" />
+
+        <TextView
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingVertical="8dp"
+            android:text="@string/col_marca" />
+    </LinearLayout>
+
+    <!-- Lista de recetas -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Receta 1 -->
+            <LinearLayout
+                style="@style/CardGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/entry_001" />
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/receta_1_subtitulo" />
+                </LinearLayout>
+
+                <View style="@style/LineaHorizontal" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="76dp"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/desc_caratula"
+                            android:src="@drawable/cake64" />
+                    </FrameLayout>
+
+                    <View style="@style/LineaVertical" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            style="@style/TextStyle.Titulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/receta_1_titulo"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            style="@style/TextStyle.Descripcion"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/receta_1_subtitulo" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaVertical" />
+
+                    <ImageButton
+                        android:id="@+id/btnFavorito"
+                        android:layout_width="52dp"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:contentDescription="@string/desc_agregar_favorito"
+                        android:src="@drawable/bookmark32"
+                        app:tint="@color/ink_dark" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Receta 2 -->
+            <LinearLayout
+                style="@style/CardGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/entry_002" />
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/receta_2_subtitulo" />
+                </LinearLayout>
+
+                <View style="@style/LineaHorizontal" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="76dp"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/desc_caratula"
+                            android:src="@drawable/pizza64" />
+                    </FrameLayout>
+
+                    <View style="@style/LineaVertical" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            style="@style/TextStyle.Titulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/receta_2_titulo"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            style="@style/TextStyle.Descripcion"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/receta_2_subtitulo" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaVertical" />
+
+                    <ImageButton
+                        android:id="@+id/btnFavorito2"
+                        android:layout_width="52dp"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:contentDescription="@string/desc_agregar_favorito"
+                        android:src="@drawable/bookmark32"
+                        app:tint="@color/ink_dark" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Receta 3 -->
+            <LinearLayout
+                style="@style/CardGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp">
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/entry_003" />
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/receta_3_subtitulo" />
+                </LinearLayout>
+
+                <View style="@style/LineaHorizontal" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="76dp"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/desc_caratula"
+                            android:src="@drawable/cocktail64" />
+                    </FrameLayout>
+
+                    <View style="@style/LineaVertical" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            style="@style/TextStyle.Titulo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/receta_3_titulo"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            style="@style/TextStyle.Descripcion"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/receta_3_subtitulo" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaVertical" />
+
+                    <ImageButton
+                        android:id="@+id/btnFavorito3"
+                        android:layout_width="52dp"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:contentDescription="@string/desc_agregar_favorito"
+                        android:src="@drawable/bookmark32"
+                        app:tint="@color/ink_dark" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
 
 </LinearLayout>

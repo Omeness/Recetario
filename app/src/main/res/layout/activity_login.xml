@@ -1,93 +1,186 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/paper_light"
+    android:fillViewport="true"
     tools:context=".login">
 
-    <ImageView
-        android:id="@+id/imgLogo"
-        android:layout_width="96dp"
-        android:layout_height="96dp"
-        android:src="@mipmap/ic_app_launcher"
-        android:contentDescription="@string/desc_logo_aplicacion"
-        android:layout_marginTop="48dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <TextView
-        android:id="@+id/txtNombreApp"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/titulo_app"
-        style="@style/TextStyle.Titulo"
-        app:layout_constraintTop_toBottomOf="@id/imgLogo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <EditText
-        android:id="@+id/edtCorreo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp"
-        android:hint="@string/hint_correo"
-        android:inputType="textEmailAddress"
-        style="@style/TextStyle.Descripcion"
-        app:layout_constraintTop_toBottomOf="@id/txtNombreApp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        <!-- Ficha de Encabezado estilo Checkout Card -->
+        <LinearLayout
+            style="@style/CardGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <EditText
-        android:id="@+id/edtClave"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp"
-        android:hint="@string/hint_contrasena"
-        android:inputType="textPassword"
-        style="@style/TextStyle.Descripcion"
-        app:layout_constraintTop_toBottomOf="@id/edtCorreo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+            <TextView
+                style="@style/BarraInvertida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ficha_login_barra" />
 
-    <CheckBox
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:id="@+id/chkRecuerdame"
-        android:layout_marginTop="8dp"
-        android:text="@string/lbl_recuerdame"
-        style="@style/TextStyle.Detalle"
-        app:layout_constraintTop_toBottomOf="@id/edtClave"
-        app:layout_constraintStart_toStartOf="@id/edtClave"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/btnIngresar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/btn_iniciar_sesion"
-        style="@style/BotonPrincipal"
-        app:layout_constraintTop_toBottomOf="@id/chkRecuerdame"
-        app:layout_constraintStart_toStartOf="@id/chkRecuerdame"
-        app:layout_constraintEnd_toEndOf="@id/edtClave"/>
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
 
-    <TextView
-        android:id="@+id/txtRegisstro"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/txt_no_tienes_cuenta"
-        style="@style/TextStyle.Detalle"
-        app:layout_constraintTop_toBottomOf="@id/btnIngresar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+                    <ImageView
+                        android:id="@+id/imgLogo"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:contentDescription="@string/desc_logo_aplicacion"
+                        android:src="@mipmap/ic_app_launcher" />
+                </FrameLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <View style="@style/LineaVertical" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ficha_login_archivo" />
+
+                    <TextView
+                        android:id="@+id/txtNombreApp"
+                        style="@style/TextStyle.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/titulo_app" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Ficha de Credenciales -->
+        <LinearLayout
+            style="@style/CardGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/TextStyle.Etiqueta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:text="@string/ficha_login_identificacion" />
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_correo" />
+
+                <EditText
+                    android:id="@+id/edtCorreo"
+                    style="@style/CampoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="emailAddress"
+                    android:hint="@string/hint_correo"
+                    android:inputType="textEmailAddress" />
+            </LinearLayout>
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_contrasena" />
+
+                <EditText
+                    android:id="@+id/edtClave"
+                    style="@style/CampoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="password"
+                    android:hint="@string/hint_contrasena"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp">
+
+                <CheckBox
+                    android:id="@+id/chkRecuerdame"
+                    style="@style/TextStyle.Detalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/ink_dark"
+                    android:text="@string/lbl_recuerdame" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnIngresar"
+            style="@style/BotonPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:onClick="btnIngresarOnClick"
+            android:text="@string/btn_iniciar_sesion" />
+
+        <!-- Pie de ficha para registro -->
+        <LinearLayout
+            style="@style/CardGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/txtRegisstro"
+                style="@style/TextStyle.Detalle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/txt_no_tienes_cuenta" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

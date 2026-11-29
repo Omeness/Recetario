@@ -1,58 +1,133 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Titulo: Bold, 24sp -->
+    <!-- Tipografía basada en Referencia 5 (Display Serif + Monospace técnico) -->
+    <style name="TextStyle" />
+
+    <!-- Título Principal: Serif editorial, 26sp, bold, #0a0907 -->
     <style name="TextStyle.Titulo">
-        <item name="android:textSize">24sp</item>
+        <item name="android:textSize">26sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">serif-monospace</item>
-        <item name="android:textColor">#0d0d0d</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">@color/ink_dark</item>
     </style>
 
-    <!-- Subtitulo: Bold, 18sp -->
+    <!-- Subtítulo / Encabezado de Sección: Monospace, 15sp, bold, mayúsculas, #0a0907 -->
     <style name="TextStyle.Subtitulo">
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:fontFamily">serif-monospace</item>
-        <item name="android:textColor">#0d0d0d</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/ink_dark</item>
     </style>
 
-    <!-- Descripcion: 14sp -->
+    <!-- Etiqueta de Ficha / Columna: Monospace, 11sp, bold, mayúsculas, espaciado técnico -->
+    <style name="TextStyle.Etiqueta">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">@color/ink_dark</item>
+    </style>
+
+    <!-- Texto Invertido (para barras/sellos oscuros): #faf9f7 sobre #0a0907 -->
+    <style name="TextStyle.Invertido">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">@color/paper_light</item>
+    </style>
+
+    <!-- Descripción / Cuerpo / Entrada: 14sp, serif-monospace, #0a0907 -->
     <style name="TextStyle.Descripcion">
         <item name="android:textSize">14sp</item>
         <item name="android:fontFamily">serif-monospace</item>
-        <item name="android:textColor">#0d0d0d</item>
+        <item name="android:textColor">@color/ink_dark</item>
+        <item name="android:textColorHint">@color/ink_hint</item>
     </style>
 
-    <!-- Detalle: 11sp -->
+    <!-- Detalle / Metadatos: 11sp, serif-monospace, mayúsculas, #0a0907 -->
     <style name="TextStyle.Detalle">
         <item name="android:textSize">11sp</item>
         <item name="android:fontFamily">serif-monospace</item>
-        <item name="android:textColor">#0d0d0d</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">@color/ink_dark</item>
     </style>
 
-    <!-- Card de Receta: borde 1dp, radio 10dp, color #141414 -->
+    <!-- Contenedores y Líneas Vintage Checkout Card (1dp #0a0907) -->
+
+    <!-- Card con padding interno estándar -->
     <style name="RecetaCard">
         <item name="android:background">@drawable/bg_receta_card</item>
         <item name="android:padding">12dp</item>
     </style>
 
-    <!-- Botón Principal: fondo #0d0d0d, letras blancas, mayúsculas, bold -->
-    <style name="BotonPrincipal">
-        <item name="android:background">@drawable/bg_boton_principal</item>
-        <item name="android:backgroundTint">#0d0d0d</item>
-        <item name="android:textColor">#FFFFFF</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:fontFamily">serif-monospace</item>
+    <!-- Contenedor tipo grilla/ficha sin padding para líneas borde a borde -->
+    <style name="CardGrid">
+        <item name="android:background">@drawable/bg_receta_card</item>
     </style>
 
-    <!-- Botón Secundario: sin fondo, borde negro, letras negras, mayúsculas -->
+    <!-- Barra de encabezado invertida estilo sello/etiqueta -->
+    <style name="BarraInvertida" parent="TextStyle.Invertido">
+        <item name="android:background">@color/ink_dark</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+
+    <!-- Campo de texto / entrada con borde recto de 1dp -->
+    <style name="CampoTexto" parent="TextStyle.Descripcion">
+        <item name="android:background">@drawable/bg_campo_borde</item>
+        <item name="android:padding">10dp</item>
+    </style>
+
+    <!-- Divisores de 1dp para grillas de ficha de biblioteca -->
+    <style name="LineaHorizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/ink_dark</item>
+    </style>
+
+    <style name="LineaVertical">
+        <item name="android:layout_width">1dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@color/ink_dark</item>
+    </style>
+
+    <!-- Botones -->
+
+    <!-- Botón Principal: fondo #0a0907, letras #faf9f7, mayúsculas, bold -->
+    <style name="BotonPrincipal">
+        <item name="android:background">@drawable/bg_boton_principal</item>
+        <item name="android:backgroundTint">@color/ink_dark</item>
+        <item name="android:textColor">@color/paper_light</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- Botón Secundario: fondo #faf9f7, borde 1dp #0a0907, letras #0a0907, mayúsculas -->
     <style name="BotonSecundario">
         <item name="android:background">@drawable/bg_boton_secundario</item>
-        <item name="android:textColor">#0d0d0d</item>
+        <item name="android:textColor">@color/ink_dark</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
         <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
     </style>
 
 </resources>

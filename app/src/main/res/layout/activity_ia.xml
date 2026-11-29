@@ -1,94 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/paper_light"
     android:orientation="vertical"
+    android:padding="16dp"
     tools:context=".IA">
 
+    <!-- Ficha de Encabezado -->
     <LinearLayout
-        android:layout_height="wrap_content"
+        style="@style/CardGrid"
         android:layout_width="match_parent"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="16dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/txtTituloIA"
+            style="@style/BarraInvertida"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:text="@string/titulo_chef_virtual"
-            style="@style/TextStyle.Titulo"/>
+            android:text="@string/ficha_ia_barra" />
 
-        <ImageButton
-            android:id="@+id/btnVolver"
-            android:layout_height="48dp"
-            android:layout_width="48dp"
-            android:background="@android:color/transparent"
-            android:src="@drawable/wrong32"
-            android:contentDescription="@string/desc_volver_lista"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_asistente_ia" />
+
+                <TextView
+                    android:id="@+id/txtTituloIA"
+                    style="@style/TextStyle.Titulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/titulo_chef_virtual" />
+            </LinearLayout>
+
+            <View style="@style/LineaVertical" />
+
+            <ImageButton
+                android:id="@+id/btnVolver"
+                android:layout_width="52dp"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/desc_volver_lista"
+                android:src="@drawable/wrong32"
+                app:tint="@color/ink_dark" />
+        </LinearLayout>
     </LinearLayout>
 
+    <!-- Ficha de Solicitud -->
     <LinearLayout
+        style="@style/CardGrid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="@string/lbl_que_quieres_cocinar" />
+
+        <View style="@style/LineaHorizontal" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <EditText
+                android:id="@+id/edtRespuesta"
+                style="@style/CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:hint="@string/hint_pregunta_ia"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine"
+                android:minLines="3" />
+
+            <Button
+                android:id="@+id/btnGenerar"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_generar_receta" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Ficha de Respuesta Generada -->
+    <LinearLayout
+        style="@style/CardGrid"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
-        android:orientation="vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="16dp">
+        android:orientation="vertical">
 
         <TextView
-            android:layout_height="wrap_content"
+            style="@style/TextStyle.Etiqueta"
             android:layout_width="match_parent"
-            android:text="@string/lbl_que_quieres_cocinar"
-            style="@style/TextStyle.Subtitulo"/>
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="@string/lbl_aqui_tienes_receta" />
 
-        <EditText
-            android:id="@+id/edtRespuesta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="@string/hint_pregunta_ia"
-            android:inputType="textMultiLine"
-            android:minLines="3"
-            android:gravity="top|start"
-            style="@style/TextStyle.Descripcion"/>
-
-        <Button
-            android:id="@+id/btnGenerar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/btn_generar_receta"
-            style="@style/BotonPrincipal"/>
-
-        <TextView
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            android:layout_marginTop="24dp"
-            android:text="@string/lbl_aqui_tienes_receta"
-            style="@style/TextStyle.Subtitulo"/>
+        <View style="@style/LineaHorizontal" />
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="8dp"
-            android:padding="16dp"
-            style="@style/RecetaCard">
+            android:padding="12dp">
 
             <TextView
                 android:id="@+id/txtRespuesta"
+                style="@style/TextStyle.Descripcion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/ejemplo_respuesta_ia"
-                style="@style/TextStyle.Descripcion"/>
-
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/ejemplo_respuesta_ia" />
         </ScrollView>
-
     </LinearLayout>
 
 </LinearLayout>

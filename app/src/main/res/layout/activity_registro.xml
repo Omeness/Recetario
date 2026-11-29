@@ -4,134 +4,267 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/paper_light"
+    android:fillViewport="true"
     tools:context=".registro">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="32dp">
+        android:padding="20dp">
 
-        <TextView
-            android:id="@+id/txtTituloRegistro"
-            android:layout_width="wrap_content"
+        <!-- Ficha de Encabezado -->
+        <LinearLayout
+            style="@style/CardGrid"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="@string/titulo_crear_cuenta"
-            style="@style/TextStyle.Titulo" />
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/txtSubTituloRegistro"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="8dp"
-            android:text="@string/subtitulo_registro"
-            style="@style/TextStyle.Subtitulo" />
+            <TextView
+                style="@style/BarraInvertida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ficha_registro_barra" />
 
-        <EditText
-            android:id="@+id/edtNombreRegistro"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/txtTituloRegistro"
+                    style="@style/TextStyle.Titulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/titulo_crear_cuenta" />
+
+                <TextView
+                    android:id="@+id/txtSubTituloRegistro"
+                    style="@style/TextStyle.Detalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/subtitulo_registro" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Ficha de Datos del Solicitante -->
+        <LinearLayout
+            style="@style/CardGrid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="@string/hint_nombre"
-            android:inputType="textPersonName"
-            style="@style/TextStyle.Descripcion"
-            />
+            android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/edtCorreoRegistro"
+            <TextView
+                style="@style/TextStyle.Etiqueta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:text="@string/ficha_registro_datos" />
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_nombre" />
+
+                <EditText
+                    android:id="@+id/edtNombreRegistro"
+                    style="@style/CampoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="name"
+                    android:hint="@string/hint_nombre"
+                    android:inputType="textPersonName" />
+            </LinearLayout>
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_correo" />
+
+                <EditText
+                    android:id="@+id/edtCorreoRegistro"
+                    style="@style/CampoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="emailAddress"
+                    android:hint="@string/hint_correo"
+                    android:inputType="textEmailAddress" />
+            </LinearLayout>
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_contrasena" />
+
+                <EditText
+                    android:id="@+id/edtContrasenaRegistro"
+                    style="@style/CampoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="newPassword"
+                    android:hint="@string/hint_contrasena"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+
+            <View style="@style/LineaHorizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    style="@style/TextStyle.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_repetir_contrasena" />
+
+                <EditText
+                    android:id="@+id/edtRepeatContrasenaRegistro"
+                    style="@style/CampoTexto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="newPassword"
+                    android:hint="@string/hint_repetir_contrasena"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Ficha de Nivel de Conocimientos -->
+        <LinearLayout
+            style="@style/CardGrid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="@string/hint_correo"
-            android:inputType="textEmailAddress"
-            style="@style/TextStyle.Descripcion"/>
+            android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/edtContrasenaRegistro"
+            <TextView
+                style="@style/TextStyle.Etiqueta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:text="@string/lbl_nivel_conocimientos" />
+
+            <View style="@style/LineaHorizontal" />
+
+            <RadioGroup
+                android:id="@+id/rgNivelConocimiento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <RadioButton
+                    android:id="@+id/rbPrincipiante"
+                    style="@style/TextStyle.Detalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ink_dark"
+                    android:checked="false"
+                    android:text="@string/dificultad_principiante" />
+
+                <RadioButton
+                    android:id="@+id/rbIntermedio"
+                    style="@style/TextStyle.Detalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ink_dark"
+                    android:checked="false"
+                    android:text="@string/dificultad_intermedio" />
+
+                <RadioButton
+                    android:id="@+id/rbAvanzado"
+                    style="@style/TextStyle.Detalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ink_dark"
+                    android:checked="false"
+                    android:text="@string/dificultad_avanzado" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Ficha de Términos y Condiciones -->
+        <LinearLayout
+            style="@style/CardGrid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="@string/hint_contrasena"
-            android:inputType="textPassword"
-            style="@style/TextStyle.Descripcion"/>
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp">
 
-        <EditText
-            android:id="@+id/edtRepeatContrasenaRegistro"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="@string/hint_repetir_contrasena"
-            android:inputType="textPassword"
-            style="@style/TextStyle.Descripcion"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/lbl_nivel_conocimientos"
-            style="@style/TextStyle.Subtitulo"/>
-
-        <RadioGroup
-            android:id="@+id/rgNivelConocimiento"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-
-            <RadioButton
-                android:id="@+id/rbPrincipiante"
+            <CheckBox
+                android:id="@+id/chkTerminosRegistro"
+                style="@style/TextStyle.Detalle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:checked="false"
-                android:text="@string/dificultad_principiante"
-                style="@style/TextStyle.Descripcion"/>
-
-            <RadioButton
-                android:id="@+id/rbIntermedio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="false"
-                android:text="@string/dificultad_intermedio"
-                style="@style/TextStyle.Descripcion"/>
-
-
-            <RadioButton
-                android:id="@+id/rbAvanzado"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="false"
-                android:text="@string/dificultad_avanzado"
-                style="@style/TextStyle.Descripcion"/>
-
-        </RadioGroup>
-
-        <CheckBox
-            android:id="@+id/chkTerminosRegistro"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/chk_terminos"
-            style="@style/TextStyle.Detalle"/>
+                android:buttonTint="@color/ink_dark"
+                android:text="@string/chk_terminos" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnCrearCuentaRegistro"
+            style="@style/BotonPrincipal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/btn_crear_cuenta"
-            style="@style/BotonPrincipal"/>
+            android:text="@string/btn_crear_cuenta" />
 
-        <TextView
-            android:id="@+id/txtVolverRegistro"
-            android:layout_width="wrap_content"
+        <!-- Pie de ficha volver -->
+        <LinearLayout
+            style="@style/CardGrid"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:text="@string/txt_ya_tienes_cuenta"
-            style="@style/TextStyle.Descripcion"/>
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/txtVolverRegistro"
+                style="@style/TextStyle.Detalle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/txt_ya_tienes_cuenta" />
+        </LinearLayout>
 
     </LinearLayout>
-
 </ScrollView>
