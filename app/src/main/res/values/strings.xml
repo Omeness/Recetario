@@ -14,7 +14,7 @@
     <string name="desc_agregar_favorito">Agregar a favorito</string>
     <string name="hint_correo">Correo</string>
     <string name="hint_contrasena">Contraseña</string>
-    <string name="dificultad_principiante">Principiante</string>
+    <string name="dificultad_principiante">Inicial</string>
     <string name="dificultad_intermedio">Intermedio</string>
     <string name="dificultad_avanzado">Avanzado</string>
     <string name="lbl_ingredientes">Ingredientes</string>
@@ -47,15 +47,14 @@
 
     <!-- Catálogo -->
     <string name="titulo_recetas">Recetas</string>
-    <string name="desc_agregar_nueva_receta">Agregar nueva receta</string>
-    <string name="desc_eliminar_favorito">Eliminar receta</string>
+    <string name="tab_agregar">Agregar</string>
+    <string name="tab_volver">Volver</string>
     <string name="receta_1_titulo">Profiteroles</string>
     <string name="receta_1_subtitulo">Dulce - Intermedio</string>
     <string name="receta_2_titulo">Pizza</string>
     <string name="receta_2_subtitulo">Salado - Principiante</string>
     <string name="receta_3_titulo">Espresso Martini</string>
     <string name="receta_3_subtitulo">Cocktail - Intermedio</string>
-    <string name="ficha_catalogo_barra">ÍNDICE DE BIBLIOTECA  —  CAT. 01</string>
     <string name="col_numero">NO.</string>
     <string name="col_receta_clasificacion">RECETA / CLASIFICACIÓN</string>
     <string name="col_marca">MARCA</string>
@@ -114,4 +113,13 @@
     <string name="ejemplo_respuesta_ia">Para una sopa de verduras necesitaras:\n*Zanahoria    50gr\n*Cebolla  50gr\n*Ajo  50gr</string>
     <string name="ficha_ia_barra">MESA DE REFERENCIA  —  CHEF IA</string>
     <string name="lbl_asistente_ia">ASISTENTE AUTOMATIZADO</string>
+
+    <!-- Main / Portada -->
+    <string name="ficha_main_barra">EDICIÓN NO. 01  —  PORTADA</string>
+    <string name="lbl_bienvenida">BIENVENIDA</string>
+    <string name="mensaje_bienvenida">Organiza tus recetas.</string>
+    <string name="lbl_acceso_catalogo">CONTROL DE ACCESO</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="pie_main">DOCUMENTO DE ARCHIVO  •  EN PLACE</string>
 </resources>

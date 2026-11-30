@@ -8,7 +8,7 @@
     android:background="@color/paper_light"
     android:orientation="vertical"
     android:padding="16dp"
-    tools:context=".agregar">
+    tools:context=".Agregar">
 
     <!-- Encabezado estilo Checkout Card -->
     <LinearLayout

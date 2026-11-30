@@ -24,21 +24,21 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".login"
+            android:name=".Login"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".registro"
+            android:name=".Registro"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".catalogo"
+            android:name=".Catalogo"
             android:exported="false" />
         <activity
-            android:name=".agregar"
+            android:name=".Agregar"
             android:exported="false" />
         <activity
-            android:name=".detalle"
+            android:name=".Detalle"
             android:exported="false" />
         <activity
             android:name=".IA"

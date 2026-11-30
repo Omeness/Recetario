@@ -130,4 +130,35 @@
         <item name="android:paddingBottom">12dp</item>
     </style>
 
+    <!-- Pestañas tipo archivo (Folder Tabs) -->
+
+    <!-- Pestaña activa: fondo claro (#faf9f7), borde 1dp arriba/lados, texto oscuro -->
+    <style name="TabActivo">
+        <item name="android:background">@drawable/bg_tab_activo</item>
+        <item name="android:textColor">@color/ink_dark</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Pestaña inactiva: fondo oscuro (#0a0907), texto claro (#faf9f7) -->
+    <style name="TabInactivo">
+        <item name="android:background">@drawable/bg_tab_inactivo</item>
+        <item name="android:textColor">@color/paper_light</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:fontFamily">serif-monospace</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Cuerpo del archivo bajo las pestañas -->
+    <style name="FolderBody">
+        <item name="android:background">@drawable/bg_folder_body</item>
+    </style>
+
 </resources>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Recetario" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Recetario" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/ink_dark</item>
+        <item name="colorPrimaryDark">@color/ink_dark</item>
+        <item name="colorAccent">@color/ink_dark</item>
+        <item name="android:windowBackground">@color/paper_light</item>
+    </style>
 </resources>

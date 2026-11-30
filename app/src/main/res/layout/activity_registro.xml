@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/paper_light"
     android:fillViewport="true"
-    tools:context=".registro">
+    tools:context=".Registro">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -192,17 +192,17 @@
 
                 <RadioButton
                     android:id="@+id/rbPrincipiante"
-                    style="@style/TextStyle.Detalle"
+                    style="@style/TextStyle.Descripcion"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:buttonTint="@color/ink_dark"
-                    android:checked="false"
+                    android:checked="true"
                     android:text="@string/dificultad_principiante" />
 
                 <RadioButton
                     android:id="@+id/rbIntermedio"
-                    style="@style/TextStyle.Detalle"
+                    style="@style/TextStyle.Descripcion"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -212,7 +212,7 @@
 
                 <RadioButton
                     android:id="@+id/rbAvanzado"
-                    style="@style/TextStyle.Detalle"
+                    style="@style/TextStyle.Descripcion"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -243,6 +243,7 @@
         <Button
             android:id="@+id/btnCrearCuentaRegistro"
             style="@style/BotonPrincipal"
+            android:onClick="crearCuentaOnClick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -261,6 +262,7 @@
             <TextView
                 android:id="@+id/txtVolverRegistro"
                 style="@style/TextStyle.Detalle"
+                android:onClick="ingresarOnClick"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/txt_ya_tienes_cuenta" />
