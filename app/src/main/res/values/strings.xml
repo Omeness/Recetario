@@ -55,9 +55,9 @@
     <string name="receta_2_subtitulo">Salado - Principiante</string>
     <string name="receta_3_titulo">Espresso Martini</string>
     <string name="receta_3_subtitulo">Cocktail - Intermedio</string>
-    <string name="col_numero">NO.</string>
+    <string name="col_numero">NUMERO REGISTROS</string>
     <string name="col_receta_clasificacion">RECETA / CLASIFICACIÓN</string>
-    <string name="col_marca">MARCA</string>
+    <string name="col_marca">003</string>
     <string name="entry_001">ENTRY NO. 001</string>
     <string name="entry_002">ENTRY NO. 002</string>
     <string name="entry_003">ENTRY NO. 003</string>

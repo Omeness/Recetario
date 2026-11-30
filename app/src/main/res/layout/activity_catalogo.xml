@@ -79,24 +79,14 @@
 
             <TextView
                 style="@style/TextStyle.Etiqueta"
-                android:layout_width="76dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingVertical="10dp"
-                android:text="@string/col_numero" />
-
-            <View style="@style/LineaVertical" />
-
-            <TextView
-                style="@style/TextStyle.Etiqueta"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:paddingHorizontal="12dp"
+                android:gravity="start"
                 android:paddingVertical="10dp"
-                android:text="@string/col_receta_clasificacion" />
-
-            <View style="@style/LineaVertical" />
+                android:paddingStart="16dp"
+                android:text="@string/col_numero"
+                tools:ignore="RtlSymmetry" />
 
             <TextView
                 style="@style/TextStyle.Etiqueta"
