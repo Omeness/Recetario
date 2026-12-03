@@ -46,15 +46,18 @@
     <string name="lbl_repetir_contrasena">Repetir Contraseña</string>
 
     <!-- Catálogo -->
-    <string name="titulo_recetas">Recetas</string>
+    <string name="tab_recetas">Recetas</string>
     <string name="tab_agregar">Agregar</string>
     <string name="tab_volver">Volver</string>
     <string name="receta_1_titulo">Profiteroles</string>
-    <string name="receta_1_subtitulo">Dulce - Intermedio</string>
+    <string name="receta_1_subtitulo">Intermedio</string>
+    <string name="receta_1_detalle">String de prueba</string>
     <string name="receta_2_titulo">Pizza</string>
-    <string name="receta_2_subtitulo">Salado - Principiante</string>
+    <string name="receta_2_subtitulo">Principiante</string>
+    <string name="receta_2_detalle">String de prueba</string>
     <string name="receta_3_titulo">Espresso Martini</string>
-    <string name="receta_3_subtitulo">Cocktail - Intermedio</string>
+    <string name="receta_3_subtitulo">Intermedio</string>
+    <string name="receta_3_detalle">String de prueba</string>
     <string name="col_numero">NUMERO REGISTROS</string>
     <string name="col_receta_clasificacion">RECETA / CLASIFICACIÓN</string>
     <string name="col_marca">003</string>
