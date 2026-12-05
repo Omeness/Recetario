@@ -1,268 +1,400 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/paper_light"
     android:orientation="vertical"
-    tools:context=".agregar">
+    android:padding="16dp"
+    tools:context=".Agregar">
 
-    <!-- Encabezado con Título y botón cerrar -->
-    <LinearLayout
+    <!-- Pestañas tipo archivo: Recetas (activa), Agregar y Volver -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="16dp">
+        android:layout_height="wrap_content">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/titulo_nueva_receta"
-            style="@style/TextStyle.Titulo" />
-
-        <ImageButton
-            android:id="@+id/btnCerrar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/wrong32"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/desc_cerrar" />
-
-    </LinearLayout>
-
-    <!-- Formulario scrolleable -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        <View
+            style="@style/LineaHorizontal"
+            android:layout_gravity="bottom" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:gravity="bottom"
+            android:orientation="horizontal">
 
-            <!-- Card 1: Información General (Nombre, Categoría, Descripción) -->
+
+            <TextView
+                android:id="@+id/tabVolverACatalogo"
+                style="@style/TabInactivo"
+                android:onClick="tabVolverACatalogo"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/tab_recetas" />
+
+            <TextView
+                android:id="@+id/tabRecetasCatalogo"
+                style="@style/TabActivo"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/tab_agregar" />
+
+            <TextView
+                android:id="@+id/tabVolver"
+                style="@style/TabInactivo"
+                android:onClick="tabVolverOnClick"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/tab_volver" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Encabezado estilo Checkout Card -->
+    <LinearLayout
+        style="@style/FolderBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="10dp"
+            android:paddingStart="16dp"
+            android:text="@string/ficha_agregar_barra"
+            tools:ignore="RtlSymmetry" />
+        <View style="@style/LineaHorizontal" />
+
+        <ScrollView
+            style="@style/FolderBody"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="12dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                style="@style/RecetaCard">
+                android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/lbl_nombre"
-                    style="@style/TextStyle.Subtitulo" />
-
-                <EditText
-                    android:id="@+id/edtNombreReceta"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:hint="@string/hint_nombre_receta"
-                    android:inputType="textCapSentences"
-                    style="@style/TextStyle.Descripcion" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/lbl_categoria"
-                    style="@style/TextStyle.Subtitulo" />
-
-                <Spinner
-                    android:id="@+id/spnCategoria"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="4dp"
-                    android:entries="@array/categorias_recetas" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/lbl_descripcion"
-                    style="@style/TextStyle.Subtitulo" />
-
-                <EditText
-                    android:id="@+id/edtDescripcion"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="top|start"
-                    android:hint="@string/hint_descripcion_receta"
-                    android:inputType="textMultiLine"
-                    android:lines="3"
-                    android:minLines="3"
-                    style="@style/TextStyle.Descripcion" />
-
-            </LinearLayout>
-
-            <!-- Card 2: Dificultad -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                style="@style/RecetaCard">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/lbl_dificultad"
-                    style="@style/TextStyle.Subtitulo" />
-
-                <RadioGroup
-                    android:id="@+id/rgDificultad"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:orientation="horizontal">
-
-                    <RadioButton
-                        android:id="@+id/rbPrincipiante"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:checked="true"
-                        android:text="@string/dificultad_principiante"
-                        style="@style/TextStyle.Detalle" />
-
-                    <RadioButton
-                        android:id="@+id/rbIntermedio"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/dificultad_intermedio"
-                        style="@style/TextStyle.Detalle" />
-
-                    <RadioButton
-                        android:id="@+id/rbAvanzado"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/dificultad_avanzado"
-                        style="@style/TextStyle.Detalle" />
-
-                </RadioGroup>
-
-            </LinearLayout>
-
-            <!-- Card 3: Ingredientes con gramaje -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                style="@style/RecetaCard">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/lbl_ingredientes"
-                    style="@style/TextStyle.Subtitulo" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/lbl_instruccion_ingredientes"
-                    style="@style/TextStyle.Detalle" />
-
-                <!-- Fila de ingreso para agregar de a uno -->
+                <!-- Card 1: Información General (Nombre, Categoría, Descripción) -->
                 <LinearLayout
+                    style="@style/CardGrid"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:layout_marginBottom="12dp"
+                    android:orientation="vertical">
 
-                    <EditText
-                        android:id="@+id/edtIngrediente"
-                        android:layout_width="0dp"
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="3"
-                        android:hint="@string/hint_ingrediente"
-                        android:inputType="textCapSentences"
-                        style="@style/TextStyle.Descripcion" />
+                        android:padding="10dp"
+                        android:text="@string/seccion_datos_generales" />
 
-                    <EditText
-                        android:id="@+id/edtGramaje"
-                        android:layout_width="0dp"
+                    <View style="@style/LineaHorizontal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="8dp"
-                        android:hint="@string/hint_gramaje"
-                        android:inputType="text"
-                        style="@style/TextStyle.Descripcion" />
+                        android:orientation="vertical"
+                        android:padding="12dp">
 
-                    <EditText
-                        android:id="@+id/edtPorcentaje"
-                        android:layout_width="0dp"
+                        <TextView
+                            style="@style/TextStyle.Etiqueta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lbl_nombre" />
+
+                        <EditText
+                            android:id="@+id/edtNombreReceta"
+                            style="@style/CampoTexto"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:hint="@string/hint_nombre_receta"
+                            android:importantForAutofill="no"
+                            android:inputType="textCapSentences" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaHorizontal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="8dp"
-                        android:hint="@string/hint_porcentaje"
-                        android:inputType="text"
-                        style="@style/TextStyle.Descripcion" />
+                        android:orientation="vertical"
+                        android:padding="12dp">
 
-                    <ImageButton
-                        android:id="@+id/btnAgregarIngrediente"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/add32"
-                        android:background="@android:color/transparent"
-                        android:contentDescription="@string/desc_agregar_ingrediente" />
+                        <TextView
+                            style="@style/TextStyle.Etiqueta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lbl_categoria" />
 
+                        <Spinner
+                            android:id="@+id/spnCategoria"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_campo_borde"
+                            android:entries="@array/categorias_recetas"
+                            android:paddingHorizontal="8dp" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaHorizontal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            style="@style/TextStyle.Etiqueta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lbl_descripcion" />
+
+                        <EditText
+                            android:id="@+id/edtDescripcion"
+                            style="@style/CampoTexto"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="top|start"
+                            android:hint="@string/hint_descripcion_receta"
+                            android:importantForAutofill="no"
+                            android:inputType="textMultiLine"
+                            android:lines="3"
+                            android:minLines="3" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <!-- Contenedor dinámico donde se listarán los ingredientes añadidos -->
+                <!-- Card 2: Dificultad -->
                 <LinearLayout
-                    android:id="@+id/layoutListaIngredientes"
+                    style="@style/CardGrid"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical" />
+                    android:layout_marginBottom="12dp"
+                    android:orientation="vertical">
 
+                    <TextView
+                        style="@style/TextStyle.Etiqueta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp"
+                        android:text="@string/seccion_dificultad" />
+
+                    <View style="@style/LineaHorizontal" />
+
+                    <RadioGroup
+                        android:id="@+id/rgDificultad"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="8dp">
+
+                        <RadioButton
+                            android:id="@+id/rbPrincipiante"
+                            style="@style/TextStyle.Detalle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/ink_dark"
+                            android:checked="true"
+                            android:text="@string/dificultad_principiante" />
+
+                        <RadioButton
+                            android:id="@+id/rbIntermedio"
+                            style="@style/TextStyle.Detalle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/ink_dark"
+                            android:text="@string/dificultad_intermedio" />
+
+                        <RadioButton
+                            android:id="@+id/rbAvanzado"
+                            style="@style/TextStyle.Detalle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/ink_dark"
+                            android:text="@string/dificultad_avanzado" />
+                    </RadioGroup>
+                </LinearLayout>
+
+                <!-- Card 3: Ingredientes con gramaje y porcentaje panadero -->
+                <LinearLayout
+                    style="@style/CardGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            style="@style/TextStyle.Etiqueta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/seccion_ingredientes" />
+
+                        <TextView
+                            style="@style/TextStyle.Detalle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/lbl_instruccion_ingredientes" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaHorizontal" />
+
+                    <!-- Fila de ingreso para agregar de a uno -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="10dp">
+
+                        <EditText
+                            android:id="@+id/edtIngrediente"
+                            style="@style/CampoTexto"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:hint="@string/hint_ingrediente"
+                            android:importantForAutofill="no"
+                            android:inputType="textCapSentences" />
+
+                        <EditText
+                            android:id="@+id/edtGramaje"
+                            style="@style/CampoTexto"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_gramaje"
+                            android:importantForAutofill="no"
+                            android:inputType="text" />
+
+                        <EditText
+                            android:id="@+id/edtPorcentaje"
+                            style="@style/CampoTexto"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_porcentaje"
+                            android:importantForAutofill="no"
+                            android:inputType="text" />
+
+                        <ImageButton
+                            android:id="@+id/btnAgregarIngrediente"
+                            android:layout_width="35dp"
+                            android:layout_height="35dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="@string/desc_agregar_ingrediente"
+                            android:src="@drawable/add32"
+                            app:tint="@color/ink_dark" />
+                    </LinearLayout>
+
+                    <View style="@style/LineaHorizontal" />
+
+                    <!-- Contenedor dinámico donde se listarán los ingredientes añadidos -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:id="@+id/txtListaIngredientes"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="2"
+                                android:text="@string/test_string"
+                                style="@style/TextStyle.Detalle"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="X"
+                                style="@style/TextStyle.Detalle"/>
+
+<!--                            <ImageButton-->
+<!--                                android:id="@+id/btnEliminarIngrediente"-->
+<!--                                android:layout_width="35dp"-->
+<!--                                android:layout_height="35dp"-->
+<!--                                android:layout_marginStart="6dp"-->
+<!--                                android:background="@android:color/transparent"-->
+<!--                                android:contentDescription="@string/desc_agregar_ingrediente"-->
+<!--                                android:src="@drawable/error32"-->
+<!--                                app:tint="@color/ink_dark" />-->
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
             </LinearLayout>
+        </ScrollView>
+        <!-- Botones de Acción (Cancelar y Agregar) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-            <!-- Botones de Acción (Cancelar y Agregar) -->
-            <LinearLayout
-                android:layout_width="match_parent"
+            <Button
+                android:id="@+id/btnCancelar"
+                style="@style/BotonSecundario"
+                android:onClick="btnCancelarOnClick"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/btn_cancelar" />
 
-                <Button
-                    android:id="@+id/btnCancelar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    android:text="@string/btn_cancelar"
-                    style="@style/BotonSecundario" />
-
-                <Button
-                    android:id="@+id/btnAgregar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/btn_agregar_receta"
-                    style="@style/BotonPrincipal" />
-
-            </LinearLayout>
-
+            <Button
+                android:id="@+id/btnAgregar"
+                style="@style/BotonPrincipal"
+                android:onClick="btnAgregarReceta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/btn_agregar_receta" />
         </LinearLayout>
-    </ScrollView>
+
+    </LinearLayout>
+
+    <!-- Formulario scrolleable -->
 
 </LinearLayout>

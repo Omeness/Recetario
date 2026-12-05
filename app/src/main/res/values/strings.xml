@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">recetario</string>
+    <string name="app_name">En Place</string>
 
     <!-- Categorías -->
     <string-array name="categorias_recetas">
@@ -14,7 +14,7 @@
     <string name="desc_agregar_favorito">Agregar a favorito</string>
     <string name="hint_correo">Correo</string>
     <string name="hint_contrasena">Contraseña</string>
-    <string name="dificultad_principiante">Principiante</string>
+    <string name="dificultad_principiante">Inicial</string>
     <string name="dificultad_intermedio">Intermedio</string>
     <string name="dificultad_avanzado">Avanzado</string>
     <string name="lbl_ingredientes">Ingredientes</string>
@@ -22,10 +22,15 @@
 
     <!-- Login -->
     <string name="desc_logo_aplicacion">Logo aplicacion</string>
-    <string name="titulo_app">Recetario</string>
+    <string name="titulo_app">En Place</string>
     <string name="lbl_recuerdame">Recuérdame</string>
     <string name="btn_iniciar_sesion">Iniciar Sesión</string>
     <string name="txt_no_tienes_cuenta">¿No tienes cuenta? Regístrate</string>
+    <string name="ficha_login_barra">FICHA NO. 001  —  ACCESO</string>
+    <string name="ficha_login_archivo">ARCHIVO CULINARIO</string>
+    <string name="ficha_login_identificacion">IDENTIFICACIÓN DE USUARIO</string>
+    <string name="lbl_correo">Correo</string>
+    <string name="lbl_contrasena">Contraseña</string>
 
     <!-- Registro -->
     <string name="titulo_crear_cuenta">Crear Cuenta</string>
@@ -36,17 +41,30 @@
     <string name="chk_terminos">Acepto los términos y condiciones</string>
     <string name="btn_crear_cuenta">Crear Cuenta</string>
     <string name="txt_ya_tienes_cuenta">¿Ya tienes cuenta? Ingresa</string>
+    <string name="ficha_registro_barra">FICHA DE REGISTRO  —  NO. 002</string>
+    <string name="ficha_registro_datos">DATOS DEL SOLICITANTE</string>
+    <string name="lbl_repetir_contrasena">Repetir Contraseña</string>
+
+    <!-- Tabs-->
+    <string name="tab_recetas">Recetas</string>
+    <string name="tab_agregar">Agregar</string>
+    <string name="tab_salir">Salir</string>
+    <string name="tab_volver">Volver</string>
 
     <!-- Catálogo -->
-    <string name="titulo_recetas">Recetas</string>
-    <string name="desc_agregar_nueva_receta">Agregar nueva receta</string>
-    <string name="desc_eliminar_favorito">Agregar a favorito</string>
     <string name="receta_1_titulo">Profiteroles</string>
-    <string name="receta_1_subtitulo">Dulce - Intermedio</string>
+    <string name="receta_1_subtitulo">Intermedio</string>
     <string name="receta_2_titulo">Pizza</string>
-    <string name="receta_2_subtitulo">Salado - Principiante</string>
+    <string name="receta_2_subtitulo">Principiante</string>
+    <string name="test_string">String de prueba</string>
     <string name="receta_3_titulo">Espresso Martini</string>
-    <string name="receta_3_subtitulo">Cocktail - Intermedio</string>
+    <string name="receta_3_subtitulo">Intermedio</string>
+    <string name="col_numero">NUMERO REGISTROS</string>
+    <string name="col_receta_clasificacion">RECETA / CLASIFICACIÓN</string>
+    <string name="col_marca">003</string>
+    <string name="entry_001">ENTRY NO. 001</string>
+    <string name="entry_002">ENTRY NO. 002</string>
+    <string name="entry_003">ENTRY NO. 003</string>
 
     <!-- Agregar Receta -->
     <string name="titulo_nueva_receta">Nueva Receta</string>
@@ -61,7 +79,12 @@
     <string name="hint_gramaje">250g</string>
     <string name="hint_porcentaje" formatted="false">100%</string>
     <string name="desc_agregar_ingrediente">Agregar ingrediente</string>
+    <string name="desc_eliminar_ingrediente">Eliminar ingrediente</string>
     <string name="btn_agregar_receta">Agregar Receta</string>
+    <string name="ficha_agregar_barra">NUEVO REGISTRO  —  FORM A-01</string>
+    <string name="seccion_datos_generales">01. DATOS GENERALES</string>
+    <string name="seccion_dificultad">02. DIFICULTAD</string>
+    <string name="seccion_ingredientes">03. INGREDIENTES</string>
 
     <!-- Detalle Receta -->
     <string name="lbl_peso">Peso</string>
@@ -81,6 +104,9 @@
     <string name="porcentaje_12_5" formatted="false">12.5%</string>
     <string name="lbl_favorita">Favorita</string>
     <string name="btn_eliminar_coleccion">Eliminar de la coleccion</string>
+    <string name="ficha_detalle_barra">FICHA DE RECETA  —  LOTE 001</string>
+    <string name="lbl_especimen">RECETA</string>
+    <string name="lbl_nivel">NIVEL</string>
 
     <!-- Chef virtual / IA -->
     <string name="titulo_chef_virtual">Chef virtual</string>
@@ -90,4 +116,15 @@
     <string name="btn_generar_receta">Generar receta</string>
     <string name="lbl_aqui_tienes_receta">Aqui tienes una receta:</string>
     <string name="ejemplo_respuesta_ia">Para una sopa de verduras necesitaras:\n*Zanahoria    50gr\n*Cebolla  50gr\n*Ajo  50gr</string>
+    <string name="ficha_ia_barra">MESA DE REFERENCIA  —  CHEF IA</string>
+    <string name="lbl_asistente_ia">ASISTENTE AUTOMATIZADO</string>
+
+    <!-- Main / Portada -->
+    <string name="ficha_main_barra">EDICIÓN NO. 01  —  PORTADA</string>
+    <string name="lbl_bienvenida">BIENVENIDA</string>
+    <string name="mensaje_bienvenida">Organiza tus recetas.</string>
+    <string name="lbl_acceso_catalogo">CONTROL DE ACCESO</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="pie_main">DOCUMENTO DE ARCHIVO  •  EN PLACE</string>
 </resources>
