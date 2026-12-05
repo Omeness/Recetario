@@ -57,7 +57,7 @@
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                android:text="@string/tab_volver" />
+                android:text="@string/tab_salir" />
         </LinearLayout>
     </FrameLayout>
 
@@ -148,6 +148,7 @@
                     <View style="@style/LineaHorizontal" />
 
                     <LinearLayout
+                        android:onClick="detalleOnClick"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
@@ -160,7 +161,6 @@
 
                             <ImageView
                                 android:id="@+id/imgMiniaturaCatalogo"
-                                android:onClick="imgDetalleOnClick"
                                 android:layout_width="56dp"
                                 android:layout_height="56dp"
                                 android:layout_gravity="center"

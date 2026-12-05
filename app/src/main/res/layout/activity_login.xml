@@ -159,7 +159,7 @@
         <Button
             android:id="@+id/btnIngresarLogin"
             style="@style/BotonPrincipal"
-            android:onClick="ingresarOnClick"
+            android:onClick="btnIngresarOnClick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -177,7 +177,7 @@
             <TextView
                 android:id="@+id/txtRegistroLogin"
                 style="@style/TextStyle.Detalle"
-                android:onClick="registrarseOnClick"
+                android:onClick="txtRegistrarseOnClick"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/txt_no_tienes_cuenta" />

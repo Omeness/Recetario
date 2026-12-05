@@ -45,10 +45,13 @@
     <string name="ficha_registro_datos">DATOS DEL SOLICITANTE</string>
     <string name="lbl_repetir_contrasena">Repetir Contraseña</string>
 
-    <!-- Catálogo -->
+    <!-- Tabs-->
     <string name="tab_recetas">Recetas</string>
     <string name="tab_agregar">Agregar</string>
+    <string name="tab_salir">Salir</string>
     <string name="tab_volver">Volver</string>
+
+    <!-- Catálogo -->
     <string name="receta_1_titulo">Profiteroles</string>
     <string name="receta_1_subtitulo">Intermedio</string>
     <string name="receta_1_detalle">String de prueba</string>

@@ -103,6 +103,7 @@
                 <Button
                     android:id="@+id/btnIngresar"
                     style="@style/BotonPrincipal"
+                    android:onClick="btnIngresarOnClick"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_ingresar" />
@@ -110,6 +111,7 @@
                 <Button
                     android:id="@+id/btnRegistrarse"
                     style="@style/BotonSecundario"
+                    android:onClick="btnRegistrarseOnClick"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"

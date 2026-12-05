@@ -21,13 +21,15 @@ class Login : AppCompatActivity() {
         }
     }
 
-    fun ingresarOnClick(view: View){
+    fun btnIngresarOnClick(view: View){
         val intent = Intent(this, Catalogo::class.java)
         startActivity(intent)
+        finish()
     }
 
-    fun registrarseOnClick(view: View) {
+    fun txtRegistrarseOnClick(view: View) {
         val intent = Intent(this, Registro::class.java)
         startActivity(intent)
+        finish()
     }
 }

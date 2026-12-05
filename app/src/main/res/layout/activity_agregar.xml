@@ -27,9 +27,9 @@
 
 
             <TextView
-                android:id="@+id/tabAgregarCatalogo"
+                android:id="@+id/tabVolverACatalogo"
                 style="@style/TabInactivo"
-                android:onClick="tabAgregarOnClick"
+                android:onClick="tabVolverACatalogo"
                 android:layout_width="0dp"
                 android:layout_height="38dp"
                 android:layout_marginEnd="4dp"
@@ -345,6 +345,7 @@
                 <Button
                     android:id="@+id/btnCancelar"
                     style="@style/BotonSecundario"
+                    android:onClick="btnCancelarOnClick"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
@@ -354,6 +355,7 @@
                 <Button
                     android:id="@+id/btnAgregar"
                     style="@style/BotonPrincipal"
+                    android:onClick="btnAgregarReceta"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"

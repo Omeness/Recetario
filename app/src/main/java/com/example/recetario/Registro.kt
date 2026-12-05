@@ -79,14 +79,17 @@ class Registro : AppCompatActivity() {
             return
         }
         //endregion --VALIDACIONES--
-
-        val intent = Intent(this, Catalogo::class.java)
-        startActivity(intent)
     }
 
-
-    fun ingresarOnClick(view: View) {
+    fun txtIngresarOnClick(view: View) {
         val intent = Intent(this, Login::class.java)
         startActivity(intent)
+        finish()
+    }
+
+    fun btnCrearCuentaOnClick(view: View) {
+        val intent = Intent(this, Catalogo::class.java)
+        startActivity(intent)
+        finish()
     }
 }
