@@ -54,13 +54,11 @@
     <!-- Catálogo -->
     <string name="receta_1_titulo">Profiteroles</string>
     <string name="receta_1_subtitulo">Intermedio</string>
-    <string name="receta_1_detalle">String de prueba</string>
     <string name="receta_2_titulo">Pizza</string>
     <string name="receta_2_subtitulo">Principiante</string>
-    <string name="receta_2_detalle">String de prueba</string>
+    <string name="test_string">String de prueba</string>
     <string name="receta_3_titulo">Espresso Martini</string>
     <string name="receta_3_subtitulo">Intermedio</string>
-    <string name="receta_3_detalle">String de prueba</string>
     <string name="col_numero">NUMERO REGISTROS</string>
     <string name="col_receta_clasificacion">RECETA / CLASIFICACIÓN</string>
     <string name="col_marca">003</string>
@@ -81,6 +79,7 @@
     <string name="hint_gramaje">250g</string>
     <string name="hint_porcentaje" formatted="false">100%</string>
     <string name="desc_agregar_ingrediente">Agregar ingrediente</string>
+    <string name="desc_eliminar_ingrediente">Eliminar ingrediente</string>
     <string name="btn_agregar_receta">Agregar Receta</string>
     <string name="ficha_agregar_barra">NUEVO REGISTRO  —  FORM A-01</string>
     <string name="seccion_datos_generales">01. DATOS GENERALES</string>

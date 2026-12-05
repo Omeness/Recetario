@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/paper_light"
     android:orientation="vertical"
+    android:layout_gravity="center_vertical"
     android:padding="16dp"
     tools:context=".Catalogo">
 
@@ -151,6 +152,7 @@
                         android:onClick="detalleOnClick"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -191,7 +193,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="@string/receta_1_detalle" />
+                                android:text="@string/test_string" />
                         </LinearLayout>
 
                         <View style="@style/LineaVertical" />
@@ -279,7 +281,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="@string/receta_2_detalle" />
+                                android:text="@string/test_string" />
                         </LinearLayout>
 
                         <View style="@style/LineaVertical" />
@@ -366,7 +368,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="@string/receta_3_detalle" />
+                                android:text="@string/test_string" />
                         </LinearLayout>
 
                         <View style="@style/LineaVertical" />

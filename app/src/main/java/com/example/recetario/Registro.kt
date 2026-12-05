@@ -26,7 +26,7 @@ class Registro : AppCompatActivity() {
         }
     }
 
-    fun crearCuentaOnClick(view: View) {
+    fun btnCrearCuentaOnClick(view: View) {
 
         //region --VARIABLES--
         val edtNombreRegistro = findViewById<EditText>(R.id.edtNombreRegistro)
@@ -79,6 +79,9 @@ class Registro : AppCompatActivity() {
             return
         }
         //endregion --VALIDACIONES--
+        val intent = Intent(this, Catalogo::class.java)
+        startActivity(intent)
+        finish()
     }
 
     fun txtIngresarOnClick(view: View) {
@@ -87,9 +90,5 @@ class Registro : AppCompatActivity() {
         finish()
     }
 
-    fun btnCrearCuentaOnClick(view: View) {
-        val intent = Intent(this, Catalogo::class.java)
-        startActivity(intent)
-        finish()
-    }
+
 }
