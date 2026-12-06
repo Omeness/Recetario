@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/CardGrid"
     android:layout_width="match_parent"
@@ -50,7 +49,6 @@
 
 <!--    CONTENEDOR RECETA-->
     <LinearLayout
-        android:onClick="detalleOnClick"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/selectableItemBackground"
@@ -99,16 +97,18 @@
         </LinearLayout>
         <View style="@style/LineaVertical" />
 
-<!--    BOTON FAVORITO    -->
-<!--    TODO: CAMBIAR A CHECK O CAMBIAR ICONO CUANDO ESTA MARCADO-->
-        <ImageButton
-            android:id="@+id/btnFavoritoItem"
-            android:onClick="btnFavoritoOnClick"
+<!--    CHECK FAVORITO    -->
+        <FrameLayout
             android:layout_width="52dp"
-            android:layout_height="match_parent"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/desc_agregar_favorito"
-            android:src="@drawable/bookmark32"
-            app:tint="@color/ink_dark" />
+            android:layout_height="match_parent">
+
+            <CheckBox
+                android:id="@+id/chkFavoritoItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:buttonTint="@color/ink_dark"
+                android:contentDescription="@string/desc_agregar_favorito" />
+        </FrameLayout>
     </LinearLayout>
 </LinearLayout>

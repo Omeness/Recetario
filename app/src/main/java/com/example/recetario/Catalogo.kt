@@ -3,7 +3,7 @@ package com.example.recetario
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,6 +12,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class Catalogo : AppCompatActivity() {
+
+    private lateinit var recetaAdapter: RecetaAdapter
+    private lateinit var txtNumeroRegistros: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -21,37 +25,37 @@ class Catalogo : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val recetas = listOf(
-            Receta("Profiterol", "Intermedia", "Descripcion generica Profiterol", 1),
-            Receta("Kuchen Manzana", "Principiante", "Descripcion generica Kuchen Manzana", 2),
-            Receta("Pizza Margarita", "Principiante", "Descripcion generica Pizza Margarita", 3),
-            Receta("Brownie", "Intermedia", "Descripcion generica Brownie", 4),
-            Receta("Muffins", "Principiante", "Descripcion generica Muffins", 5),
-            Receta("Clafouti", "Intermedia", "Descripcion generica Clafouti", 6),
-            Receta("Crosan", "Avanzado", "Descripcion generica Crosan", 7),
 
-        )
-
+        txtNumeroRegistros = findViewById(R.id.txtNumeroRegistrosCatalogo)
         val rvRecetas = findViewById<RecyclerView>(R.id.rvRecetas)
+
+        // TODO: TEMPORAL EN MEMORIA - Reemplazar RepositorioRecetas.recetas por datos cargados desde la base de datos.
+        recetaAdapter = RecetaAdapter(RepositorioRecetas.recetas)
         rvRecetas.layoutManager = LinearLayoutManager(this)
-        rvRecetas.adapter = RecetaAdapter(recetas)
+        rvRecetas.adapter = recetaAdapter
 
-
+        actualizarContador()
     }
+
+    override fun onResume() {
+        super.onResume()
+        // TODO: TEMPORAL EN MEMORIA - Al volver de Agregar o Detalle, recargar la lista desde la base de datos.
+        recetaAdapter.notifyDataSetChanged()
+        actualizarContador()
+    }
+
+    private fun actualizarContador() {
+        txtNumeroRegistros.text = RepositorioRecetas.recetas.size.toString().padStart(3, '0')
+    }
+
     fun tabAgregarOnClick(view: View) {
         val intent = Intent(this, Agregar::class.java)
         startActivity(intent)
     }
+
     fun tabVolverOnClick(view: View) {
         val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
         finish()
-    }
-    fun detalleOnClick(view: View) {
-        val intent = Intent(this, Detalle::class.java)
-        startActivity(intent)
-    }
-    fun btnFavoritoOnClick(view: View) {
-        Toast.makeText(this,"Se agrego a favoritos!", Toast.LENGTH_LONG).show()
     }
 }
