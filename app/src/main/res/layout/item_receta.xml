@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/CardGrid"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:orientation="vertical">
+
+<!--    CABECERA-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp">
+
+        <TextView
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:text="@string/cabecera_titulo" />
+
+
+        <TextView
+            android:id="@+id/txtIdentificadorItem"
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:paddingStart="15dp"
+            android:text="@string/cabecera_identificador"
+            tools:ignore="RtlSymmetry" />
+
+        <TextView
+            android:id="@+id/txtDificultaItem"
+            style="@style/TextStyle.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="right"
+            android:text="@string/receta_dificultad" />
+
+    </LinearLayout>
+
+<!--    SEPARADOR-->
+    <View style="@style/LineaHorizontal" />
+
+<!--    CONTENEDOR RECETA-->
+    <LinearLayout
+        android:onClick="detalleOnClick"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+<!--    IMAGEN RECETA-->
+        <FrameLayout
+            android:layout_width="76dp"
+            android:layout_height="wrap_content"
+            android:padding="10dp">
+
+            <ImageView
+                android:id="@+id/imgRecetaItem"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/desc_caratula"
+                android:src="@drawable/cake64" />
+        </FrameLayout>
+        <View style="@style/LineaVertical" />
+
+<!--    NOMBRE Y DETALLE RECETA-->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/txtNombreItem"
+                style="@style/TextStyle.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/receta_titulo"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/txtDetalleItem"
+                style="@style/TextStyle.Descripcion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/receta_detalle" />
+        </LinearLayout>
+        <View style="@style/LineaVertical" />
+
+<!--    BOTON FAVORITO    -->
+<!--    TODO: CAMBIAR A CHECK O CAMBIAR ICONO CUANDO ESTA MARCADO-->
+        <ImageButton
+            android:id="@+id/btnFavoritoItem"
+            android:onClick="btnFavoritoOnClick"
+            android:layout_width="52dp"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/desc_agregar_favorito"
+            android:src="@drawable/bookmark32"
+            app:tint="@color/ink_dark" />
+    </LinearLayout>
+</LinearLayout>

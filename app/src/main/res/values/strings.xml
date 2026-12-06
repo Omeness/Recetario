@@ -51,6 +51,14 @@
     <string name="tab_salir">Salir</string>
     <string name="tab_volver">Volver</string>
 
+    <!-- Item Receta -->
+    <string name="receta_titulo">Titulo Receta</string>
+    <string name="receta_detalle">Detalle Receta</string>
+    <string name="receta_dificultad">Dificultad Receta</string>
+    <string name="cabecera_identificador">00</string>
+    <string name="cabecera_titulo">ENTRY</string>
+
+
     <!-- Catálogo -->
     <string name="receta_1_titulo">Profiteroles</string>
     <string name="receta_1_subtitulo">Intermedio</string>
