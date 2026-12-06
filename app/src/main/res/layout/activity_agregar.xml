@@ -295,7 +295,7 @@
                             android:layout_weight="1"
                             android:hint="@string/hint_gramaje"
                             android:importantForAutofill="no"
-                            android:inputType="text" />
+                            android:inputType="numberDecimal" />
 
                         <EditText
                             android:id="@+id/edtPorcentaje"
@@ -306,7 +306,7 @@
                             android:layout_weight="1"
                             android:hint="@string/hint_porcentaje"
                             android:importantForAutofill="no"
-                            android:inputType="text" />
+                            android:inputType="numberDecimal" />
 
                         <ImageButton
                             android:id="@+id/btnAgregarIngrediente"
@@ -322,46 +322,12 @@
                     <View style="@style/LineaHorizontal" />
 
                     <!-- Contenedor dinámico donde se listarán los ingredientes añadidos -->
-                    <LinearLayout
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvIngredientesAgregar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="10dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical">
-
-                            <TextView
-                                android:id="@+id/txtListaIngredientes"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="2"
-                                android:text="@string/test_string"
-                                style="@style/TextStyle.Detalle"/>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="X"
-                                style="@style/TextStyle.Detalle"/>
-
-<!--                            <ImageButton-->
-<!--                                android:id="@+id/btnEliminarIngrediente"-->
-<!--                                android:layout_width="35dp"-->
-<!--                                android:layout_height="35dp"-->
-<!--                                android:layout_marginStart="6dp"-->
-<!--                                android:background="@android:color/transparent"-->
-<!--                                android:contentDescription="@string/desc_agregar_ingrediente"-->
-<!--                                android:src="@drawable/error32"-->
-<!--                                app:tint="@color/ink_dark" />-->
-
-                        </LinearLayout>
-
-
-                    </LinearLayout>
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_ingrediente_receta" />
 
                 </LinearLayout>
             </LinearLayout>

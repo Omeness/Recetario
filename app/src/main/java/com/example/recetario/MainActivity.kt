@@ -3,7 +3,6 @@ package com.example.recetario
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,9 +25,15 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
+
     fun btnRegistrarseOnClick(view: View) {
         val intent = Intent(this, Registro::class.java)
         startActivity(intent)
         finish()
+    }
+
+    fun btnIaIntegradaOnClick(view: View) {
+        val intent = Intent(this, IA::class.java)
+        startActivity(intent)
     }
 }
