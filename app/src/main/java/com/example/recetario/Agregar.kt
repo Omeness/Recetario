@@ -47,38 +47,65 @@ class Agregar : AppCompatActivity() {
         rvIngredientes.adapter = ingredienteAdapter
 
         btnAgregarIngrediente.setOnClickListener {
-            val nombre = edtIngrediente.text.toString().trim()
-            val gramajeTexto = edtGramaje.text.toString().trim().replace(',', '.')
-            val porcentajeTexto = edtPorcentaje.text.toString().trim().replace(',', '.')
+            val ingredienteValidado = validarCamposIngrediente(
+                edtIngrediente,
+                edtGramaje,
+                edtPorcentaje
+            ) ?: return@setOnClickListener
 
-            if (nombre.isEmpty()) {
-                edtIngrediente.error = "Ingresa un ingrediente"
-                edtIngrediente.requestFocus()
-                return@setOnClickListener
-            }
-
-            val gramaje = gramajeTexto.toDoubleOrNull()
-            if (gramaje == null || gramaje <= 0.0) {
-                edtGramaje.error = "Peso inválido"
-                edtGramaje.requestFocus()
-                return@setOnClickListener
-            }
-
-            val porcentaje = porcentajeTexto.toDoubleOrNull()
-            if (porcentaje == null || porcentaje <= 0.0) {
-                edtPorcentaje.error = "% inválido"
-                edtPorcentaje.requestFocus()
-                return@setOnClickListener
-            }
-
-            listaIngredientes.add(Ingrediente(nombre, gramaje, porcentaje))
+            listaIngredientes.add(ingredienteValidado)
             ingredienteAdapter.notifyItemInserted(listaIngredientes.size - 1)
 
             edtIngrediente.text.clear()
             edtGramaje.text.clear()
             edtPorcentaje.text.clear()
+            edtIngrediente.error = null
+            edtGramaje.error = null
+            edtPorcentaje.error = null
             edtIngrediente.requestFocus()
         }
+    }
+
+    private fun validarCamposIngrediente(
+        edtIngrediente: EditText,
+        edtGramaje: EditText,
+        edtPorcentaje: EditText
+    ): Ingrediente? {
+        val nombre = edtIngrediente.text.toString().trim()
+        val gramajeTexto = edtGramaje.text.toString().trim().replace(',', '.')
+        val porcentajeTexto = edtPorcentaje.text.toString().trim().replace(',', '.')
+
+        if (nombre.isEmpty()) {
+            edtIngrediente.error = getString(R.string.error_ingrediente_nombre)
+            edtIngrediente.requestFocus()
+            return null
+        }
+
+        val gramaje = gramajeTexto.toDoubleOrNull()
+        if (gramajeTexto.isEmpty()) {
+            edtGramaje.error = getString(R.string.error_ingrediente_peso_vacio)
+            edtGramaje.requestFocus()
+            return null
+        }
+        if (gramaje == null || gramaje <= 0.0) {
+            edtGramaje.error = getString(R.string.error_ingrediente_peso_invalido)
+            edtGramaje.requestFocus()
+            return null
+        }
+
+        val porcentaje = porcentajeTexto.toDoubleOrNull()
+        if (porcentajeTexto.isEmpty()) {
+            edtPorcentaje.error = getString(R.string.error_ingrediente_porcentaje_vacio)
+            edtPorcentaje.requestFocus()
+            return null
+        }
+        if (porcentaje == null || porcentaje <= 0.0) {
+            edtPorcentaje.error = getString(R.string.error_ingrediente_porcentaje_invalido)
+            edtPorcentaje.requestFocus()
+            return null
+        }
+
+        return Ingrediente(nombre, gramaje, porcentaje)
     }
 
     fun tabVolverOnClick(view: View) {
@@ -106,14 +133,51 @@ class Agregar : AppCompatActivity() {
         val edtDescripcion = findViewById<EditText>(R.id.edtDescripcion)
         val spnCategoria = findViewById<Spinner>(R.id.spnCategoria)
         val rgDificultad = findViewById<RadioGroup>(R.id.rgDificultad)
+        val edtIngrediente = findViewById<EditText>(R.id.edtIngrediente)
+        val edtGramaje = findViewById<EditText>(R.id.edtGramaje)
+        val edtPorcentaje = findViewById<EditText>(R.id.edtPorcentaje)
 
         val nombre = edtNombreReceta.text.toString().trim()
         val descripcion = edtDescripcion.text.toString().trim()
         val categoria = spnCategoria.selectedItem?.toString() ?: ""
 
         if (nombre.isEmpty()) {
-            edtNombreReceta.error = "Ingresa el nombre de la receta"
+            edtNombreReceta.error = getString(R.string.error_nombre_receta)
             edtNombreReceta.requestFocus()
+            return
+        }
+
+        val hayTextoEnCamposIngrediente = edtIngrediente.text.isNotBlank() ||
+            edtGramaje.text.isNotBlank() ||
+            edtPorcentaje.text.isNotBlank()
+
+        if (listaIngredientes.isEmpty()) {
+            if (hayTextoEnCamposIngrediente) {
+                val pendiente = validarCamposIngrediente(edtIngrediente, edtGramaje, edtPorcentaje)
+                if (pendiente != null) {
+                    Toast.makeText(this, getString(R.string.error_ingrediente_pendiente), Toast.LENGTH_LONG).show()
+                }
+            } else {
+                edtIngrediente.error = getString(R.string.error_ingrediente_nombre)
+                edtIngrediente.requestFocus()
+                Toast.makeText(this, getString(R.string.error_receta_sin_ingredientes), Toast.LENGTH_LONG).show()
+            }
+            return
+        }
+
+        if (hayTextoEnCamposIngrediente) {
+            val pendiente = validarCamposIngrediente(edtIngrediente, edtGramaje, edtPorcentaje)
+            if (pendiente != null) {
+                Toast.makeText(this, getString(R.string.error_ingrediente_pendiente), Toast.LENGTH_LONG).show()
+            }
+            return
+        }
+
+        val tieneIngredienteInvalido = listaIngredientes.any {
+            it.nombre.isBlank() || it.gramaje <= 0.0 || it.porcentaje <= 0.0
+        }
+        if (tieneIngredienteInvalido) {
+            Toast.makeText(this, getString(R.string.error_ingrediente_datos_incompletos), Toast.LENGTH_LONG).show()
             return
         }
 

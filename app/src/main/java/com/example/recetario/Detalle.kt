@@ -43,6 +43,9 @@ class Detalle : AppCompatActivity() {
             intent.getSerializableExtra("ingredientes") as? ArrayList<*>
         }?.filterIsInstance<Ingrediente>() ?: emptyList()
 
+        val loteTexto = if (recetaId > 0) recetaId.toString().padStart(3, '0') else "000"
+        findViewById<TextView>(R.id.txtFichaDetalleBarra).text =
+            getString(R.string.ficha_detalle_barra_formato, loteTexto)
         findViewById<TextView>(R.id.txtNombreDetalle).text = nombre
         findViewById<TextView>(R.id.txtNivelDetalle).text = dificultad
 
