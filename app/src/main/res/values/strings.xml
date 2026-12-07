@@ -93,6 +93,15 @@
     <string name="seccion_datos_generales">01. DATOS GENERALES</string>
     <string name="seccion_dificultad">02. DIFICULTAD</string>
     <string name="seccion_ingredientes">03. INGREDIENTES</string>
+    <string name="error_nombre_receta">Ingresa el nombre de la receta</string>
+    <string name="error_ingrediente_nombre">Ingresa un ingrediente</string>
+    <string name="error_ingrediente_peso_vacio">Ingresa el peso</string>
+    <string name="error_ingrediente_peso_invalido">Peso inválido</string>
+    <string name="error_ingrediente_porcentaje_vacio">Ingresa el %</string>
+    <string name="error_ingrediente_porcentaje_invalido">% inválido</string>
+    <string name="error_receta_sin_ingredientes">La receta debe tener al menos un ingrediente con peso y porcentaje</string>
+    <string name="error_ingrediente_pendiente">Presiona + para añadir el ingrediente a la receta o limpia los campos</string>
+    <string name="error_ingrediente_datos_incompletos">Todos los ingredientes deben tener nombre, peso y porcentaje válidos</string>
 
     <!-- Detalle Receta -->
     <string name="lbl_peso">Peso</string>
@@ -115,6 +124,7 @@
     <string name="lbl_favorita">Favorita</string>
     <string name="btn_eliminar_coleccion">Eliminar de la coleccion</string>
     <string name="ficha_detalle_barra">FICHA DE RECETA  —  LOTE 001</string>
+    <string name="ficha_detalle_barra_formato">FICHA DE RECETA  —  LOTE %1$s</string>
     <string name="lbl_especimen">RECETA</string>
     <string name="lbl_nivel">NIVEL</string>
 
