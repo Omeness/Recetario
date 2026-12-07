@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "815087943953",
+    "project_id": "enplace-e4dc5",
+    "storage_bucket": "enplace-e4dc5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:815087943953:android:71c18f426ae7a6062e8cb0",
+        "android_client_info": {
+          "package_name": "com.example.recetario"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAOBDZK3pMQtCz8NYLLnUiYQ8n7zAyc-OA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
