@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btnIngresarOnClick(view: View) {
-        val intent = Intent(this, Catalogo::class.java)
+        val intent = Intent(this, Login::class.java)
         startActivity(intent)
         finish()
     }
