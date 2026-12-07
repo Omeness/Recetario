@@ -103,7 +103,7 @@
                     android:text="@string/lbl_correo" />
 
                 <EditText
-                    android:id="@+id/edtCorreo"
+                    android:id="@+id/edtCorreoLogin"
                     style="@style/CampoTexto"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -128,7 +128,7 @@
                     android:text="@string/lbl_contrasena" />
 
                 <EditText
-                    android:id="@+id/edtClave"
+                    android:id="@+id/edtClaveLogin"
                     style="@style/CampoTexto"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -147,7 +147,7 @@
                 android:paddingVertical="6dp">
 
                 <CheckBox
-                    android:id="@+id/chkRecuerdame"
+                    android:id="@+id/chkRecuerdameLogin"
                     style="@style/TextStyle.Detalle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

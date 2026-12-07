@@ -13,6 +13,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class Registro : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,9 +81,23 @@ class Registro : AppCompatActivity() {
             return
         }
         //endregion --VALIDACIONES--
-        val intent = Intent(this, Catalogo::class.java)
-        startActivity(intent)
-        finish()
+
+        val auth = FirebaseAuth.getInstance()
+        auth.createUserWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Cuenta creada, $nombre.", Toast.LENGTH_LONG).show()
+                    auth.signOut()
+                    val intent = Intent(this, Login::class.java)
+                    startActivity(intent)
+                    finish()
+                } else if (tarea.exception is FirebaseAuthUserCollisionException) {
+                    edtCorreoRegistro.error = "Este correo ya tiene una cuenta"
+                    edtCorreoRegistro.requestFocus()
+                } else {
+                    Toast.makeText(this, "No se pudo crear la cuenta: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     fun txtIngresarOnClick(view: View) {
