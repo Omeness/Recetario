@@ -130,6 +130,11 @@ class Agregar : AppCompatActivity() {
         finish()
     }
 
+    fun tabChefOnClick(view: View) {
+        val intent = Intent(this, IA::class.java)
+        startActivity(intent)
+    }
+
     fun btnAgregarReceta(view: View) {
         val edtNombreReceta = findViewById<EditText>(R.id.edtNombreReceta)
         val edtDescripcion = findViewById<EditText>(R.id.edtDescripcion)

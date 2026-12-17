@@ -48,6 +48,7 @@
     <!-- Tabs-->
     <string name="tab_recetas">Recetas</string>
     <string name="tab_agregar">Agregar</string>
+    <string name="tab_chef">Chef</string>
     <string name="tab_salir">Salir</string>
     <string name="tab_volver">Volver</string>
 
@@ -154,6 +155,5 @@
     <string name="lbl_acceso_catalogo">CONTROL DE ACCESO</string>
     <string name="btn_ingresar">Ingresar</string>
     <string name="btn_registrarse">Registrarse</string>
-    <string name="btn_ia_integrada">IA integrada</string>
     <string name="pie_main">DOCUMENTO DE ARCHIVO  •  EN PLACE</string>
 </resources>

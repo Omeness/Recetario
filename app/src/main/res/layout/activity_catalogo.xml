@@ -11,7 +11,7 @@
     android:padding="16dp"
     tools:context=".Catalogo">
 
-    <!-- Pestañas tipo archivo: Recetas (activa), Agregar y Volver -->
+    <!-- Pestañas tipo archivo: Recetas (activa), Agregar, Chef y Salir -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -47,6 +47,18 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:text="@string/tab_agregar" />
+
+            <TextView
+                android:id="@+id/tabChefCatalogo"
+                style="@style/TabInactivo"
+                android:onClick="tabChefOnClick"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/tab_chef" />
 
             <TextView
                 android:id="@+id/tabVolver"
