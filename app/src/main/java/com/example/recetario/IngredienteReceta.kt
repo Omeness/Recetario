@@ -3,9 +3,9 @@ package com.example.recetario
 import java.io.Serializable
 
 data class Ingrediente(
-    val nombre: String,
-    var gramaje: Double,
-    var porcentaje: Double
+    val nombre: String = "",
+    var gramaje: Double = 0.0,
+    var porcentaje: Double = 0.0
 ) : Serializable
 
 data class DetalleReceta(
