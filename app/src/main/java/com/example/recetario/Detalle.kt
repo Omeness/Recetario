@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 class Detalle : AppCompatActivity() {
 
-    private var recetaId: Int = -1
+    private var recetaId: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,13 +28,11 @@ class Detalle : AppCompatActivity() {
             insets
         }
 
-        recetaId = intent.getIntExtra("identificador", -1)
+        recetaId = intent.getStringExtra("id") ?: ""
+        val numeroLote = intent.getIntExtra("lote", 0)
         val nombre = intent.getStringExtra("nombre") ?: getString(R.string.receta_1_titulo)
         val dificultad = intent.getStringExtra("dificultad") ?: getString(R.string.dificultad_intermedio)
-
-        // TODO: TEMPORAL EN MEMORIA - Leer el estado de favorita desde la base de datos por ID.
-        val esFavorita = RepositorioRecetas.obtenerPorId(recetaId)?.favorita
-            ?: intent.getBooleanExtra("favorita", false)
+        val esFavorita = intent.getBooleanExtra("favorita", false)
 
         val ingredientesRecibidos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getSerializableExtra("ingredientes", ArrayList::class.java)
@@ -43,7 +41,7 @@ class Detalle : AppCompatActivity() {
             intent.getSerializableExtra("ingredientes") as? ArrayList<*>
         }?.filterIsInstance<Ingrediente>() ?: emptyList()
 
-        val loteTexto = if (recetaId > 0) recetaId.toString().padStart(3, '0') else "000"
+        val loteTexto = if (numeroLote > 0) numeroLote.toString().padStart(3, '0') else "000"
         findViewById<TextView>(R.id.txtFichaDetalleBarra).text =
             getString(R.string.ficha_detalle_barra_formato, loteTexto)
         findViewById<TextView>(R.id.txtNombreDetalle).text = nombre
@@ -51,11 +49,8 @@ class Detalle : AppCompatActivity() {
 
         val swFavorito = findViewById<Switch>(R.id.swFavoritoDetalle)
         swFavorito.isChecked = esFavorita
-        swFavorito.setOnCheckedChangeListener { _, isChecked ->
-            // TODO: TEMPORAL EN MEMORIA - Reemplazar por UPDATE de favorita en la base de datos.
-            if (recetaId != -1) {
-                RepositorioRecetas.actualizarFavorita(recetaId, isChecked)
-            }
+        swFavorito.setOnCheckedChangeListener { _, _ ->
+            // TODO Paso 3: Actualizar campo "favorita" en Firestore con update().
         }
 
         val rvIngredientes = findViewById<RecyclerView>(R.id.rvIngredientesDetalle)
@@ -72,10 +67,7 @@ class Detalle : AppCompatActivity() {
     }
 
     fun btnEliminarDetalle(view: View) {
-        // TODO: TEMPORAL EN MEMORIA - Reemplazar por DELETE en la base de datos.
-        if (recetaId != -1) {
-            RepositorioRecetas.eliminarRecetaPorId(recetaId)
-        }
+        // TODO Paso 3: Eliminar documento recetaId en Firestore con delete().
         Toast.makeText(this, "Se elimino de tus recetas.", Toast.LENGTH_LONG).show()
         finish()
     }

@@ -105,6 +105,7 @@
     <string name="error_ingrediente_datos_incompletos">Todos los ingredientes deben tener nombre, peso y porcentaje válidos</string>
     <string name="msg_receta_guardada">Receta guardada</string>
     <string name="msg_error_guardar_receta">No se pudo guardar: %1$s</string>
+    <string name="msg_error_cargar_recetas">No se pudieron cargar las recetas: %1$s</string>
     <string name="msg_sesion_no_iniciada">Debes iniciar sesión para continuar</string>
 
     <!-- Detalle Receta -->

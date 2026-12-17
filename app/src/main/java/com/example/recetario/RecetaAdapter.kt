@@ -30,26 +30,29 @@ class RecetaAdapter(private val recetas: List<Receta>) :
 
     override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
         val receta = recetas[position]
+        val numeroLote = position + 1
+
         holder.txtNombre.text = receta.nombre
         holder.txtDetalle.text = receta.descripcion
         holder.txtDificultad.text = receta.dificultad
-        holder.txtIdentificador.text = "${receta.identificador}"
+        holder.txtIdentificador.text = numeroLote.toString().padStart(3, '0')
 
-        // TODO: TEMPORAL EN MEMORIA - Al integrar BD, persistir el cambio de favorita en la base de datos.
         holder.chkFavorito.setOnCheckedChangeListener(null)
         holder.chkFavorito.isChecked = receta.favorita
         holder.chkFavorito.setOnCheckedChangeListener { _, isChecked ->
             receta.favorita = isChecked
-            RepositorioRecetas.actualizarFavorita(receta.identificador, isChecked)
+            // TODO Paso 3: Actualizar campo "favorita" en Firestore con update().
         }
 
         holder.itemView.setOnClickListener {
             val contexto = holder.itemView.context
             val intent = Intent(contexto, Detalle::class.java)
+            intent.putExtra("id", receta.id)
+            intent.putExtra("lote", numeroLote)
             intent.putExtra("nombre", receta.nombre)
             intent.putExtra("descripcion", receta.descripcion)
             intent.putExtra("dificultad", receta.dificultad)
-            intent.putExtra("identificador", receta.identificador)
+            intent.putExtra("categoria", receta.categoria)
             intent.putExtra("favorita", receta.favorita)
             intent.putExtra("ingredientes", ArrayList(receta.ingredientes))
             contexto.startActivity(intent)
