@@ -6,7 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class RecetaAdapter(private val recetas: List<Receta>) :
     RecyclerView.Adapter<RecetaAdapter.FilaViewHolder>() {
@@ -38,10 +41,54 @@ class RecetaAdapter(private val recetas: List<Receta>) :
         holder.txtIdentificador.text = numeroLote.toString().padStart(3, '0')
 
         holder.chkFavorito.setOnCheckedChangeListener(null)
+        holder.chkFavorito.isEnabled = true
         holder.chkFavorito.isChecked = receta.favorita
         holder.chkFavorito.setOnCheckedChangeListener { _, isChecked ->
+            val contexto = holder.itemView.context
+            val uid = FirebaseAuth.getInstance().currentUser?.uid
+            if (uid == null || receta.id.isEmpty()) {
+                Toast.makeText(
+                    contexto,
+                    contexto.getString(R.string.msg_sesion_no_iniciada),
+                    Toast.LENGTH_LONG
+                ).show()
+                val pos = holder.adapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    notifyItemChanged(pos)
+                }
+                return@setOnCheckedChangeListener
+            }
+
             receta.favorita = isChecked
-            // TODO Paso 3: Actualizar campo "favorita" en Firestore con update().
+            holder.chkFavorito.isEnabled = false
+
+            FirebaseFirestore.getInstance()
+                .collection("usuarios")
+                .document(uid)
+                .collection("recetas")
+                .document(receta.id)
+                .update("favorita", isChecked)
+                .addOnCompleteListener { tarea ->
+                    val pos = holder.adapterPosition
+                    val mismaReceta = pos != RecyclerView.NO_POSITION && recetas[pos].id == receta.id
+                    if (mismaReceta) {
+                        holder.chkFavorito.isEnabled = true
+                    }
+                    if (!tarea.isSuccessful) {
+                        receta.favorita = !isChecked
+                        if (mismaReceta) {
+                            notifyItemChanged(pos)
+                        }
+                        Toast.makeText(
+                            contexto,
+                            contexto.getString(
+                                R.string.msg_error_actualizar_favorita,
+                                tarea.exception?.message ?: ""
+                            ),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
         }
 
         holder.itemView.setOnClickListener {

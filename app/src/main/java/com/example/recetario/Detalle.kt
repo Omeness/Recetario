@@ -13,10 +13,13 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class Detalle : AppCompatActivity() {
 
     private var recetaId: String = ""
+    private var revirtiendoSwitch: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +52,38 @@ class Detalle : AppCompatActivity() {
 
         val swFavorito = findViewById<Switch>(R.id.swFavoritoDetalle)
         swFavorito.isChecked = esFavorita
-        swFavorito.setOnCheckedChangeListener { _, _ ->
-            // TODO Paso 3: Actualizar campo "favorita" en Firestore con update().
+        swFavorito.setOnCheckedChangeListener { _, isChecked ->
+            if (revirtiendoSwitch) return@setOnCheckedChangeListener
+
+            val uid = FirebaseAuth.getInstance().currentUser?.uid
+            if (uid == null || recetaId.isEmpty()) {
+                revirtiendoSwitch = true
+                swFavorito.isChecked = !isChecked
+                revirtiendoSwitch = false
+                Toast.makeText(this, getString(R.string.msg_sesion_no_iniciada), Toast.LENGTH_LONG).show()
+                return@setOnCheckedChangeListener
+            }
+
+            swFavorito.isEnabled = false
+            FirebaseFirestore.getInstance()
+                .collection("usuarios")
+                .document(uid)
+                .collection("recetas")
+                .document(recetaId)
+                .update("favorita", isChecked)
+                .addOnCompleteListener(this) { tarea ->
+                    swFavorito.isEnabled = true
+                    if (!tarea.isSuccessful) {
+                        revirtiendoSwitch = true
+                        swFavorito.isChecked = !isChecked
+                        revirtiendoSwitch = false
+                        Toast.makeText(
+                            this,
+                            getString(R.string.msg_error_actualizar_favorita, tarea.exception?.message ?: ""),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
         }
 
         val rvIngredientes = findViewById<RecyclerView>(R.id.rvIngredientesDetalle)
@@ -67,8 +100,31 @@ class Detalle : AppCompatActivity() {
     }
 
     fun btnEliminarDetalle(view: View) {
-        // TODO Paso 3: Eliminar documento recetaId en Firestore con delete().
-        Toast.makeText(this, "Se elimino de tus recetas.", Toast.LENGTH_LONG).show()
-        finish()
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        if (uid == null || recetaId.isEmpty()) {
+            Toast.makeText(this, getString(R.string.msg_sesion_no_iniciada), Toast.LENGTH_LONG).show()
+            return
+        }
+
+        view.isEnabled = false
+        FirebaseFirestore.getInstance()
+            .collection("usuarios")
+            .document(uid)
+            .collection("recetas")
+            .document(recetaId)
+            .delete()
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, getString(R.string.msg_receta_eliminada), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    view.isEnabled = true
+                    Toast.makeText(
+                        this,
+                        getString(R.string.msg_error_eliminar_receta, tarea.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 }

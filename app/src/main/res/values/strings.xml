@@ -106,6 +106,9 @@
     <string name="msg_receta_guardada">Receta guardada</string>
     <string name="msg_error_guardar_receta">No se pudo guardar: %1$s</string>
     <string name="msg_error_cargar_recetas">No se pudieron cargar las recetas: %1$s</string>
+    <string name="msg_receta_eliminada">Receta eliminada</string>
+    <string name="msg_error_eliminar_receta">No se pudo eliminar: %1$s</string>
+    <string name="msg_error_actualizar_favorita">No se pudo actualizar favorita: %1$s</string>
     <string name="msg_sesion_no_iniciada">Debes iniciar sesión para continuar</string>
 
     <!-- Detalle Receta -->
