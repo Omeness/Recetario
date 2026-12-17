@@ -115,6 +115,11 @@ class Catalogo : AppCompatActivity() {
         startActivity(intent)
     }
 
+    fun tabChefOnClick(view: View) {
+        val intent = Intent(this, IA::class.java)
+        startActivity(intent)
+    }
+
     fun tabVolverOnClick(view: View) {
         FirebaseAuth.getInstance().signOut()
         val intent = Intent(this, MainActivity::class.java)

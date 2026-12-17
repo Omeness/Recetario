@@ -31,9 +31,4 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
-
-    fun btnIaIntegradaOnClick(view: View) {
-        val intent = Intent(this, IA::class.java)
-        startActivity(intent)
-    }
 }
