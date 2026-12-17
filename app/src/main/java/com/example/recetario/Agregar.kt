@@ -15,6 +15,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class Agregar : AppCompatActivity() {
 
@@ -147,6 +149,12 @@ class Agregar : AppCompatActivity() {
             return
         }
 
+        if (descripcion.isEmpty()) {
+            edtDescripcion.error = getString(R.string.error_descripcion_receta)
+            edtDescripcion.requestFocus()
+            return
+        }
+
         val hayTextoEnCamposIngrediente = edtIngrediente.text.isNotBlank() ||
             edtGramaje.text.isNotBlank() ||
             edtPorcentaje.text.isNotBlank()
@@ -185,19 +193,45 @@ class Agregar : AppCompatActivity() {
         val dificultad = rbSeleccionado?.text?.toString()?.trim()
             ?: getString(R.string.dificultad_principiante)
 
-        // TODO: TEMPORAL EN MEMORIA - Reemplazar por INSERT en la base de datos cuando se integre persistencia.
-        val nuevaReceta = Receta(
-            nombre = nombre,
-            dificultad = dificultad,
-            detalle = descripcion.ifEmpty { categoria },
-            identificador = RepositorioRecetas.obtenerSiguienteId(),
-            ingredientes = listaIngredientes.toList(),
-            favorita = false,
-            categoria = categoria
-        )
-        RepositorioRecetas.agregarReceta(nuevaReceta)
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        if (uid == null) {
+            Toast.makeText(this, getString(R.string.msg_sesion_no_iniciada), Toast.LENGTH_LONG).show()
+            return
+        }
 
-        Toast.makeText(this, "Receta agregada", Toast.LENGTH_LONG).show()
-        finish()
+        val ingredientesMap = listaIngredientes.map { ingrediente ->
+            hashMapOf(
+                "nombre" to ingrediente.nombre,
+                "gramaje" to ingrediente.gramaje,
+                "porcentaje" to ingrediente.porcentaje
+            )
+        }
+
+        val datos = hashMapOf(
+            "nombre" to nombre,
+            "descripcion" to descripcion,
+            "categoria" to categoria,
+            "dificultad" to dificultad,
+            "favorita" to false,
+            "ingredientes" to ingredientesMap
+        )
+
+        view.isEnabled = false
+        val db = FirebaseFirestore.getInstance()
+        db.collection("usuarios").document(uid).collection("recetas")
+            .add(datos)
+            .addOnCompleteListener(this) { entregado ->
+                if (entregado.isSuccessful) {
+                    Toast.makeText(this, getString(R.string.msg_receta_guardada), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    view.isEnabled = true
+                    Toast.makeText(
+                        this,
+                        getString(R.string.msg_error_guardar_receta, entregado.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 }

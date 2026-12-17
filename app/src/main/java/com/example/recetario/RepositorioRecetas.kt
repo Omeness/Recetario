@@ -8,7 +8,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Profiterol",
             dificultad = "Intermedia",
-            detalle = "Masa choux horneada rellena de crema",
+            descripcion = "Masa choux horneada rellena de crema",
             identificador = 1,
             ingredientes = listOf(
                 Ingrediente("Harina", 80.0, 100.0),
@@ -23,7 +23,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Kuchen Manzana",
             dificultad = "Principiante",
-            detalle = "Tarta clásica con manzanas y canela",
+            descripcion = "Tarta clásica con manzanas y canela",
             identificador = 2,
             ingredientes = listOf(
                 Ingrediente("Harina", 250.0, 100.0),
@@ -38,7 +38,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Pizza Margarita",
             dificultad = "Principiante",
-            detalle = "Masa fermentada con tomate y albahaca",
+            descripcion = "Masa fermentada con tomate y albahaca",
             identificador = 3,
             ingredientes = listOf(
                 Ingrediente("Harina 00", 500.0, 100.0),
@@ -53,7 +53,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Brownie",
             dificultad = "Intermedia",
-            detalle = "Bizcocho húmedo de chocolate oscuro",
+            descripcion = "Bizcocho húmedo de chocolate oscuro",
             identificador = 4,
             ingredientes = listOf(
                 Ingrediente("Harina", 120.0, 100.0),
@@ -68,7 +68,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Muffins",
             dificultad = "Principiante",
-            detalle = "Muffins esponjosos de vainilla",
+            descripcion = "Muffins esponjosos de vainilla",
             identificador = 5,
             ingredientes = listOf(
                 Ingrediente("Harina", 240.0, 100.0),
@@ -83,7 +83,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Clafouti",
             dificultad = "Intermedia",
-            detalle = "Postre francés horneado con cerezas",
+            descripcion = "Postre francés horneado con cerezas",
             identificador = 6,
             ingredientes = listOf(
                 Ingrediente("Harina", 90.0, 100.0),
@@ -98,7 +98,7 @@ object RepositorioRecetas {
         Receta(
             nombre = "Croissant",
             dificultad = "Avanzado",
-            detalle = "Masa hojaldrada laminada con mantequilla",
+            descripcion = "Masa hojaldrada laminada con mantequilla",
             identificador = 7,
             ingredientes = listOf(
                 Ingrediente("Harina fuerza", 500.0, 100.0),

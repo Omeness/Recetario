@@ -31,7 +31,7 @@ class RecetaAdapter(private val recetas: List<Receta>) :
     override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
         val receta = recetas[position]
         holder.txtNombre.text = receta.nombre
-        holder.txtDetalle.text = receta.detalle
+        holder.txtDetalle.text = receta.descripcion
         holder.txtDificultad.text = receta.dificultad
         holder.txtIdentificador.text = "${receta.identificador}"
 
@@ -47,7 +47,7 @@ class RecetaAdapter(private val recetas: List<Receta>) :
             val contexto = holder.itemView.context
             val intent = Intent(contexto, Detalle::class.java)
             intent.putExtra("nombre", receta.nombre)
-            intent.putExtra("detalle", receta.detalle)
+            intent.putExtra("descripcion", receta.descripcion)
             intent.putExtra("dificultad", receta.dificultad)
             intent.putExtra("identificador", receta.identificador)
             intent.putExtra("favorita", receta.favorita)
