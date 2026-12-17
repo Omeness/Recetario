@@ -4,15 +4,19 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class Catalogo : AppCompatActivity() {
 
+    private val listaRecetas = mutableListOf<Receta>()
     private lateinit var recetaAdapter: RecetaAdapter
     private lateinit var txtNumeroRegistros: TextView
 
@@ -29,8 +33,7 @@ class Catalogo : AppCompatActivity() {
         txtNumeroRegistros = findViewById(R.id.txtNumeroRegistrosCatalogo)
         val rvRecetas = findViewById<RecyclerView>(R.id.rvRecetas)
 
-        // TODO: TEMPORAL EN MEMORIA - Reemplazar RepositorioRecetas.recetas por datos cargados desde la base de datos.
-        recetaAdapter = RecetaAdapter(RepositorioRecetas.recetas)
+        recetaAdapter = RecetaAdapter(listaRecetas)
         rvRecetas.layoutManager = LinearLayoutManager(this)
         rvRecetas.adapter = recetaAdapter
 
@@ -39,13 +42,72 @@ class Catalogo : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // TODO: TEMPORAL EN MEMORIA - Al volver de Agregar o Detalle, recargar la lista desde la base de datos.
-        recetaAdapter.notifyDataSetChanged()
-        actualizarContador()
+        cargarRecetasDesdeFirestore()
+    }
+
+    private fun cargarRecetasDesdeFirestore() {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        if (uid == null) {
+            Toast.makeText(this, getString(R.string.msg_sesion_no_iniciada), Toast.LENGTH_LONG).show()
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
+            finish()
+            return
+        }
+
+        val db = FirebaseFirestore.getInstance()
+        db.collection("usuarios").document(uid).collection("recetas")
+            .orderBy("nombre")
+            .get()
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    listaRecetas.clear()
+                    val documentos = tarea.result
+                    if (documentos != null) {
+                        for (doc in documentos) {
+                            val id = doc.id
+                            val nombre = doc.getString("nombre") ?: ""
+                            val dificultad = doc.getString("dificultad") ?: ""
+                            val descripcion = doc.getString("descripcion") ?: ""
+                            val categoria = doc.getString("categoria") ?: ""
+                            val favorita = doc.getBoolean("favorita") ?: false
+
+                            val ingredientesRaw = doc.get("ingredientes") as? List<*> ?: emptyList<Any>()
+                            val ingredientes = ingredientesRaw.mapNotNull { item ->
+                                val mapa = item as? Map<*, *> ?: return@mapNotNull null
+                                val nombreIng = mapa["nombre"] as? String ?: return@mapNotNull null
+                                val gramaje = (mapa["gramaje"] as? Number)?.toDouble() ?: 0.0
+                                val porcentaje = (mapa["porcentaje"] as? Number)?.toDouble() ?: 0.0
+                                Ingrediente(nombreIng, gramaje, porcentaje)
+                            }
+
+                            listaRecetas.add(
+                                Receta(
+                                    id = id,
+                                    nombre = nombre,
+                                    dificultad = dificultad,
+                                    descripcion = descripcion,
+                                    ingredientes = ingredientes,
+                                    favorita = favorita,
+                                    categoria = categoria
+                                )
+                            )
+                        }
+                    }
+                    recetaAdapter.notifyDataSetChanged()
+                    actualizarContador()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.msg_error_cargar_recetas, tarea.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     private fun actualizarContador() {
-        txtNumeroRegistros.text = RepositorioRecetas.recetas.size.toString().padStart(3, '0')
+        txtNumeroRegistros.text = listaRecetas.size.toString().padStart(3, '0')
     }
 
     fun tabAgregarOnClick(view: View) {
