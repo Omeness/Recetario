@@ -140,19 +140,19 @@
     <!-- Chef virtual / IA -->
     <string name="titulo_chef_virtual">Chef virtual</string>
     <string name="desc_volver_lista">Volver a la lista</string>
-    <string name="lbl_que_quieres_cocinar">Que quieres cocinar hoy?</string>
-    <string name="hint_pregunta_ia">Ej: ¿Qué receta dulce o fácil puedo preparar hoy?</string>
-    <string name="btn_generar_receta">Generar receta</string>
-    <string name="lbl_aqui_tienes_receta">Aqui tienes una receta:</string>
+    <string name="lbl_que_quieres_cocinar">Consulta o recalcula una receta:</string>
+    <string name="hint_pregunta_ia">Ej: Recalcula Pizza Margarita para 1000g de harina o 1500g totales</string>
+    <string name="btn_generar_receta">Consultar / Recalcular</string>
+    <string name="lbl_aqui_tienes_receta">Resultado del archivo:</string>
     <string name="ejemplo_respuesta_ia">Para una sopa de verduras necesitaras:\n*Zanahoria    50gr\n*Cebolla  50gr\n*Ajo  50gr</string>
     <string name="ficha_ia_barra">MESA DE REFERENCIA  —  CHEF IA</string>
     <string name="lbl_asistente_ia">ASISTENTE AUTOMATIZADO</string>
     <string name="ia_modelo" translatable="false">gemini-3.5-flash-lite</string>
-    <string name="ia_instruccion">Eres un asistente culinario respetuoso. Responde en español, en texto plano sin ningún formato Markdown (no uses asteriscos, numerales, negritas ni guiones bajos). Usa exclusivamente las recetas de la lista entregada abajo y menciona las recetas recomendadas por su nombre exacto; no inventes recetas que no estén en la lista.\n\nConsulta del usuario: %1$s\n\nRecetas disponibles:\n%2$s</string>
-    <string name="ia_espera">Leyendo tus recetas y pensando una respuesta…</string>
+    <string name="ia_instruccion">Eres un asistente técnico de archivo culinario. Responde siempre en español, en lenguaje formal, respetuoso y acotado, en texto plano sin ningún formato Markdown (no uses asteriscos, numerales, negritas ni guiones bajos). Nunca saludes ni te despidas, y no agregues introducciones ni comentarios innecesarios. Usa exclusivamente las recetas de la lista entregada abajo y nunca inventes recetas ni ingredientes que no estén en el archivo.\n\nFormato estricto según la consulta:\n1. Recálculo por peso de un ingrediente o por peso total deseado: calcula el factor proporcional (nuevo peso del ingrediente dividido por su peso original, o peso total deseado dividido por el Total original), multiplica cada ingrediente por ese factor, mantén su porcentaje panadero original y redondea a máximo 1 decimal. Muestra únicamente el nombre de la preparación, el peso total resultante y la lista de ingredientes recalculados (una línea por ingrediente).\n2. Consulta sobre qué recetas hacer o búsqueda en el archivo (por categoría, dificultad o ingredientes): muestra únicamente una lista con los nombres exactos de las recetas coincidentes del archivo (una por línea).\n3. Si la receta solicitada no existe en el archivo o la consulta sale de estos parámetros: responde de forma breve, formal y acotada indicando el motivo y, si corresponde, enumera las recetas disponibles en el archivo.\n\nConsulta del usuario: %1$s\n\nArchivo de recetas:\n%2$s</string>
+    <string name="ia_espera">Leyendo tus recetas y calculando respuesta…</string>
     <string name="ia_sin_registros">Aún no tienes recetas guardadas. Agrega al menos una receta en tu catálogo antes de consultar al Chef virtual.</string>
     <string name="ia_error">No se pudo obtener respuesta en este momento. Verifica tu conexión e inténtalo nuevamente.</string>
-    <string name="ia_error_campo_vacio">Escribe qué quieres consultar</string>
+    <string name="ia_error_campo_vacio">Escribe qué receta deseas consultar o recalcular</string>
 
     <!-- Main / Portada -->
     <string name="ficha_main_barra">EDICIÓN NO. 01  —  PORTADA</string>
